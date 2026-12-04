@@ -108,13 +108,13 @@
 
         <div class="pricing-grid">
 
-          <!-- Petit abonnement : Essentiel -->
+          <!-- Abonnement 1 : Check + -->
           <article class="pricing-card">
             <div>
               <div class="pricing-top-row">
-                <span class="pricing-tier">Formule Petit</span>
+                <span class="pricing-tier">Abonnement 01</span>
               </div>
-              <h2>Essentiel</h2>
+              <h2>Check +</h2>
               <p class="pricing-desc">Idéal pour sécuriser une boutique e-commerce indépendante 24h/24.</p>
 
               <div class="pricing-price-block">
@@ -149,17 +149,17 @@
               </ul>
             </div>
 
-            <a href="audit.html" class="btn btn-outline pricing-cta">Démarrer avec l'audit gratuit</a>
+            <a href="audit.html" class="btn btn-outline pricing-cta">Choisir Check +</a>
           </article>
 
-          <!-- Moyen abonnement : Business (Recommandé) -->
+          <!-- Abonnement 2 : Check ++ (Recommandé) -->
           <article class="pricing-card is-featured">
             <div>
               <div class="pricing-top-row">
-                <span class="pricing-tier">Formule Moyen</span>
+                <span class="pricing-tier">Abonnement 02</span>
                 <span class="pricing-badge">Recommandé</span>
               </div>
-              <h2>Business</h2>
+              <h2>Check ++</h2>
               <p class="pricing-desc">Conçu pour les boutiques à fort trafic publicitaire et les marques multi-tunnels.</p>
 
               <div class="pricing-price-block">
@@ -194,16 +194,16 @@
               </ul>
             </div>
 
-            <a href="audit.html" class="btn btn-primary pricing-cta">Choisir Business (Audit offert)</a>
+            <a href="audit.html" class="btn btn-primary pricing-cta">Choisir Check ++</a>
           </article>
 
-          <!-- Grand abonnement : Agence -->
+          <!-- Abonnement 3 : Check Ultra -->
           <article class="pricing-card">
             <div>
               <div class="pricing-top-row">
-                <span class="pricing-tier">Formule Grand</span>
+                <span class="pricing-tier">Abonnement 03</span>
               </div>
-              <h2>Agence &amp; Multi-Boutiques</h2>
+              <h2>Check Ultra</h2>
               <p class="pricing-desc">Pensé pour les agences e-commerce, groupes retail et parcs multi-marques.</p>
 
               <div class="pricing-price-block">
@@ -238,14 +238,77 @@
               </ul>
             </div>
 
-            <a href="mailto:checkout.tools@gmail.com?subject=CheckoutGuard%20%E2%80%94%20Offre%20Agence" class="btn btn-outline pricing-cta">Nous contacter pour cette offre</a>
+            <a href="audit.html" class="btn btn-outline pricing-cta">Choisir Check Ultra</a>
           </article>
 
         </div>
 
-        <div class="pricing-footnote">
-          <span>Besoin de plus de 10 boutiques ou d'une fréquence spécifique ? Écrivez directement à <a href="mailto:checkout.tools@gmail.com" class="footer-contact-link">checkout.tools@gmail.com</a>.</span>
-          <a href="audit.html" class="btn btn-primary btn-sm">Tester gratuitement d'abord →</a>
+        <!-- Rubrique Abonnement sur-mesure + Formulaire de contact -->
+        <div class="custom-plan-section" id="sur-mesure" aria-labelledby="custom-plan-heading">
+          <div>
+            <span class="section-kicker">Offre sur-mesure</span>
+            <h2 id="custom-plan-heading">Plus de 10 boutiques ou un besoin particulier ?</h2>
+            <p>
+              Si vous gérez un parc étendu ou avez des contraintes spécifiques, nous construisons un abonnement sur-mesure adapté à votre infrastructure.
+            </p>
+            <ul class="cta-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Plus de 10 boutiques, multi-pays ou multi-devises</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Fréquence de contrôle personnalisée (ex. toutes les heures)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Parcours spécifiques (produits précis, variantes, codes promo, tunnels B2B)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Contact direct possible : <a href="mailto:checkout.tools@gmail.com" class="footer-contact-link">checkout.tools@gmail.com</a></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="audit-form-card">
+            <form id="custom-plan-form" novalidate>
+              <div class="form-group">
+                <label for="custom-email" class="form-label">Votre adresse e-mail professionnelle</label>
+                <input type="email" id="custom-email" name="custom_email" class="form-input" placeholder="prenom@entreprise.fr" autocomplete="email" required aria-describedby="custom-email-error">
+                <span class="form-error" id="custom-email-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="custom-shops" class="form-label">Nombre de boutiques / tunnels à surveiller</label>
+                <input type="text" id="custom-shops" name="custom_shops" class="form-input" placeholder="Ex. 15 boutiques Shopify, 20 tunnels..." required aria-describedby="custom-shops-error">
+                <span class="form-error" id="custom-shops-error" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="custom-details" class="form-label">Vos demandes particulières</label>
+                <textarea id="custom-details" name="custom_details" class="form-textarea" placeholder="Décrivez votre besoin : fréquence de contrôle, produits précis à tester, canaux d'alerte dédiés..." required aria-describedby="custom-details-error"></textarea>
+                <span class="form-error" id="custom-details-error" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary audit-submit-btn">Envoyer ma demande sur-mesure</button>
+
+              <p class="form-reassurance">Réponse sous 24h ouvrées • Sans engagement</p>
+            </form>
+
+            <div class="form-success-state" id="custom-plan-success" role="status" aria-live="polite">
+              <span class="success-badge">Demande sur-mesure enregistrée</span>
+              <h3 style="font-size:1.1rem;margin-bottom:0.4rem;">Merci, votre besoin a bien été pris en compte</h3>
+              <p style="font-size:0.89rem;color:var(--text-muted);">
+                Nous reviendrons vers vous rapidement avec une proposition adaptée à votre volume et vos demandes spécifiques.
+              </p>
+              <div class="success-summary">
+                <div><strong>E-mail :</strong> <span id="custom-confirm-email"></span></div>
+                <div><strong>Volume :</strong> <span id="custom-confirm-shops"></span></div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="reset-custom-form">Modifier ma demande</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

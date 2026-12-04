@@ -2459,3 +2459,64 @@ main.page-stage.is-leaving {
     min-height: auto;
   }
 }
+
+/* Rubrique Abonnement sur-mesure (Page Tarifs) */
+.custom-plan-section {
+  margin-top: 2.5rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.custom-plan-section h2 {
+  font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+  margin-bottom: 0.65rem;
+}
+
+.custom-plan-section p {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 108px;
+  resize: vertical;
+  background: #0F172A;
+  border: 1px solid #334155;
+  border-radius: var(--radius-sm);
+  padding: 0.74rem 0.9rem;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.93rem;
+  line-height: 1.55;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-textarea::placeholder {
+  color: var(--text-dim);
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--blue-neon);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+.form-textarea.is-invalid {
+  border-color: var(--crit);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+@media (max-width: 1024px) {
+  .custom-plan-section {
+    grid-template-columns: 1fr;
+    padding: 1.65rem;
+  }
+}

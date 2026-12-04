@@ -511,4 +511,77 @@
       });
     });
   }
+
+  /* ==========================================================================
+     7. Formulaire de demande sur-mesure (Page Tarifs)
+     ========================================================================== */
+  const customForm = document.getElementById('custom-plan-form');
+  if (customForm) {
+    const customEmail = document.getElementById('custom-email');
+    const customShops = document.getElementById('custom-shops');
+    const customDetails = document.getElementById('custom-details');
+    const customEmailErr = document.getElementById('custom-email-error');
+    const customShopsErr = document.getElementById('custom-shops-error');
+    const customDetailsErr = document.getElementById('custom-details-error');
+    const customSuccess = document.getElementById('custom-plan-success');
+    const customConfirmEmail = document.getElementById('custom-confirm-email');
+    const customConfirmShops = document.getElementById('custom-confirm-shops');
+    const resetCustomBtn = document.getElementById('reset-custom-form');
+
+    [
+      [customEmail, customEmailErr],
+      [customShops, customShopsErr],
+      [customDetails, customDetailsErr]
+    ].forEach(([field, errEl]) => {
+      if (!field) return;
+      field.addEventListener('input', () => {
+        field.classList.remove('is-invalid');
+        errEl.textContent = '';
+      });
+    });
+
+    customForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      let firstInvalid = null;
+
+      const emailVal = customEmail.value.trim();
+      if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+        customEmail.classList.add('is-invalid');
+        customEmailErr.textContent = 'Veuillez saisir une adresse e-mail professionnelle valide.';
+        firstInvalid = firstInvalid || customEmail;
+      }
+
+      const shopsVal = customShops.value.trim();
+      if (!shopsVal) {
+        customShops.classList.add('is-invalid');
+        customShopsErr.textContent = 'Veuillez indiquer le nombre de boutiques ou tunnels estimé.';
+        firstInvalid = firstInvalid || customShops;
+      }
+
+      const detailsVal = customDetails.value.trim();
+      if (detailsVal.length < 10) {
+        customDetails.classList.add('is-invalid');
+        customDetailsErr.textContent = 'Veuillez préciser brièvement vos demandes particulières.';
+        firstInvalid = firstInvalid || customDetails;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      customConfirmEmail.textContent = emailVal;
+      customConfirmShops.textContent = shopsVal;
+      customForm.style.display = 'none';
+      customSuccess.classList.add('is-visible');
+    });
+
+    if (resetCustomBtn) {
+      resetCustomBtn.addEventListener('click', () => {
+        customForm.style.display = 'block';
+        customSuccess.classList.remove('is-visible');
+        customDetails.focus();
+      });
+    }
+  }
 })();
