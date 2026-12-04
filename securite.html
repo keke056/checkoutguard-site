@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sécurité, Éthique &amp; RGPD — CheckoutGuard</title>
+  <meta name="description" content="Architecture boîte noire 100 % externe, zéro donnée personnelle collectée (RGPD), zéro fausse commande et lecture mémoire limitée à 4 Ko.">
+  <meta name="theme-color" content="#060912">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
+
+  <div class="neon-bg" aria-hidden="true">
+    <div class="neon-orb neon-orb-1"></div>
+    <div class="neon-orb neon-orb-2"></div>
+    <div class="neon-orb neon-orb-3"></div>
+    <div class="neon-beam neon-beam-1"></div>
+    <div class="neon-beam neon-beam-2"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="cgShieldBg" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1E293B"/>
+        <stop offset="100%" stop-color="#0B0F19"/>
+      </linearGradient>
+      <linearGradient id="cgShieldBorder" x1="11" y1="9" x2="53" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="55%" stop-color="#0284C7"/>
+        <stop offset="100%" stop-color="#334155"/>
+      </linearGradient>
+      <linearGradient id="cgEyeCyan" x1="15" y1="22" x2="49" y2="32" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#BAE6FD"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
+      </linearGradient>
+      <symbol id="sentinel-owl-logo" viewBox="0 0 64 64">
+        <path d="M11 9L23 15L32 12L41 15L53 9L55 27L48 44L32 58L16 44L9 27L11 9Z" fill="url(#cgShieldBg)" stroke="url(#cgShieldBorder)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M14.5 14L23.5 18.2L32 15.8L40.5 18.2L49.5 14" fill="none" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M13.5 14.5L32 27.5L50.5 14.5" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="16,22.5 26.5,27 24,31.5 15,27.8" fill="url(#cgEyeCyan)"/>
+        <polygon points="48,22.5 37.5,27 40,31.5 49,27.8" fill="url(#cgEyeCyan)"/>
+        <circle cx="21.2" cy="27.3" r="1.35" fill="#0B0F19"/>
+        <circle cx="42.8" cy="27.3" r="1.35" fill="#0B0F19"/>
+        <polygon points="32,27.5 35.8,35 32,42.5 28.2,35" fill="#1E293B" stroke="#38BDF8" stroke-width="1.55" stroke-linejoin="round"/>
+        <polygon points="13.5,31.5 25,36.2 28.8,50.5 19,41.8" fill="#111827" stroke="#475569" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="50.5,31.5 39,36.2 35.2,50.5 45,41.8" fill="#111827" stroke="#475569" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="32,45 34.5,50.5 32,54.8 29.5,50.5" fill="#38BDF8" fill-opacity="0.9"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="CheckoutGuard — Accueil">
+        <svg class="brand-owl" role="img" aria-hidden="true"><use href="#sentinel-owl-logo"></use></svg>
+        <span class="brand-name">Checkout<span>Guard</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="fonctionnalites.html" class="nav-link">Fonctionnalités</a>
+        <a href="securite.html" class="nav-link is-active" aria-current="page">Sécurité &amp; RGPD</a>
+        <a href="rapports.html" class="nav-link">Rapports</a>
+        <a href="audit.html" class="nav-link">Audit &amp; FAQ</a>
+        <a href="audit.html" class="btn btn-primary btn-sm nav-cta-mobile">Demander un audit gratuit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="audit.html" class="btn btn-primary btn-sm header-cta-desktop">Demander un audit gratuit</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu-principal" class="page-stage">
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-kicker"><span class="kicker-dot" aria-hidden="true"></span>Architecture &amp; Conformité DSI / DPO</div>
+        <h1 class="page-title">Sécurité, éthique et conformité RGPD — Zéro risque</h1>
+        <p class="section-intro">
+          CheckoutGuard a été conçu pour lever immédiatement les objections d'un dirigeant, d'un DSI ou d'un DPO : fonctionnement externe en boîte noire, zéro accès privé et zéro donnée client collectée.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="arch-diagram" aria-label="Cycle d'exécution isolé d'un contrôle CheckoutGuard">
+          <div class="arch-diagram-label" id="arch-heading">Protocole d'exécution isolé — 0 trace résiduelle</div>
+          <div class="arch-nodes">
+            <div class="arch-node">
+              <span class="arch-node-num">ÉTAPE 1</span>
+              <strong>Conteneur éphémère</strong>
+              <span>Session navigateur vierge et anonyme, isolée de toute donnée tierce.</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">→</div>
+            <div class="arch-node">
+              <span class="arch-node-num">ÉTAPE 2</span>
+              <strong>URL publique uniquement</strong>
+              <span>Navigation HTTPS standard comme un internaute ordinaire, sans agent.</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">→</div>
+            <div class="arch-node">
+              <span class="arch-node-num">ÉTAPE 3</span>
+              <strong>Arrêt avant paiement</strong>
+              <span>Validation visuelle de la page Checkout sans saisie ni commande.</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">→</div>
+            <div class="arch-node">
+              <span class="arch-node-num">ÉTAPE 4</span>
+              <strong>Purge immédiate</strong>
+              <span>Destruction complète du contexte navigateur dès le contrôle achevé.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="compliance-table">
+          <article class="compliance-cell">
+            <div class="compliance-head">
+              <h3>100 % externe &amp; non-intrusif (Boîte noire)</h3>
+              <span class="compliance-tag">Aucun agent</span>
+            </div>
+            <p>
+              Aucun plugin à installer, aucun script à ajouter dans votre code et <strong>aucun accès administrateur, SSH, FTP, base de données ou clé API bancaire requis</strong>. Votre boutique en production reste intacte.
+            </p>
+          </article>
+
+          <article class="compliance-cell">
+            <div class="compliance-head">
+              <h3>Zéro donnée personnelle collectée (RGPD)</h3>
+              <span class="compliance-tag">0 PII</span>
+            </div>
+            <p>
+              CheckoutGuard ne lit, n'intercepte et ne stocke aucune donnée de vos clients finaux. Chaque contrôle simule un visiteur anonyme dans un navigateur isolé et éphémère, détruit sitôt terminé.
+            </p>
+          </article>
+
+          <article class="compliance-cell">
+            <div class="compliance-head">
+              <h3>Zéro fausse commande &amp; zéro donnée bancaire</h3>
+              <span class="compliance-tag">Stocks intacts</span>
+            </div>
+            <p>
+              Le robot s'arrête strictement dès qu'il confirme l'affichage de la page de paiement. Aucune transaction n'est soumise, aucune carte bancaire n'est utilisée : vos stocks et votre comptabilité restent intacts.
+            </p>
+          </article>
+
+          <article class="compliance-cell">
+            <div class="compliance-head">
+              <h3>Zéro exfiltration lors des contrôles sécurité</h3>
+              <span class="compliance-tag">Mémoire ≤ 4 Ko</span>
+            </div>
+            <p>
+              Lors de la vérification des fichiers sensibles (<code>.env</code>, <code>.git/config</code>, etc.), l'outil contrôle uniquement une signature en mémoire vive limitée aux <strong>4 premiers Ko</strong> sans jamais télécharger, afficher ni stocker le contenu confidentiel.
+            </p>
+          </article>
+
+          <article class="compliance-cell compliance-cell-full">
+            <div style="max-width:740px;">
+              <div class="compliance-head" style="justify-content:flex-start;gap:0.75rem;">
+                <h3>Zéro impact sur vos performances et votre SEO</h3>
+                <span class="compliance-tag">Cadence maîtrisée</span>
+              </div>
+              <p>
+                Les contrôles sont espacés et régulés (par exemple toutes les 4 heures), représentant une empreinte équivalente à la visite d'un unique internaute, sans surcharge serveur ni perturbation de votre site en production.
+              </p>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text-muted);">
+              <svg width="34" height="34" role="img" aria-hidden="true"><use href="#sentinel-owl-logo"></use></svg>
+              <span><strong>Hibou Sentinelle</strong><br>Vigilance 24/7 &amp; discrétion absolue</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="next-page-bar">
+          <div>
+            <strong>Étape suivante : Aperçu d'un rapport d'audit</strong>
+            <span>Consultez un exemple concret du rapport HTML autonome livré par CheckoutGuard.</span>
+          </div>
+          <a href="rapports.html" class="btn btn-primary btn-sm">Voir l'aperçu d'un rapport →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link">
+            <svg class="brand-owl" role="img" aria-hidden="true"><use href="#sentinel-owl-logo"></use></svg>
+            <span class="brand-name">Checkout<span>Guard</span></span>
+          </a>
+          <p class="footer-desc">
+            Surveillance automatisée des tunnels d'achat e-commerce (PC &amp; Mobile) et contrôle continu de surface d'exposition HTTP/TLS.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="fonctionnalites.html">Fonctionnalités</a></li>
+            <li><a href="securite.html">Sécurité &amp; RGPD</a></li>
+            <li><a href="rapports.html">Rapports</a></li>
+            <li><a href="audit.html">Audit gratuit &amp; FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Garanties</h4>
+          <ul class="footer-links">
+            <li>Fonctionnement 100 % externe</li>
+            <li>Aucun plugin ni script injecté</li>
+            <li>Zéro donnée personnelle (RGPD)</li>
+            <li>Arrêt strict avant paiement</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compatibilité</h4>
+          <ul class="footer-links">
+            <li>Shopify, WooCommerce, PrestaShop</li>
+            <li>Boutiques sur-mesure</li>
+            <li>Stripe, PayPal, Mollie, Adyen, Alma</li>
+            <li><a href="audit.html" style="color:#38BDF8;">Demander un audit gratuit →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CheckoutGuard. Tous droits réservés.</span>
+        <span>Surveillance passive non-intrusive • Conforme RGPD (0 PII)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

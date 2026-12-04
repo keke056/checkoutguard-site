@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fonctionnalités &amp; Constat — CheckoutGuard</title>
+  <meta name="description" content="Découvrez pourquoi le monitoring HTTP classique ne suffit plus en e-commerce et comment CheckoutGuard teste votre tunnel d'achat et votre surface HTTP/TLS.">
+  <meta name="theme-color" content="#060912">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
+
+  <div class="neon-bg" aria-hidden="true">
+    <div class="neon-orb neon-orb-1"></div>
+    <div class="neon-orb neon-orb-2"></div>
+    <div class="neon-orb neon-orb-3"></div>
+    <div class="neon-beam neon-beam-1"></div>
+    <div class="neon-beam neon-beam-2"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="cgShieldBg" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1E293B"/>
+        <stop offset="100%" stop-color="#0B0F19"/>
+      </linearGradient>
+      <linearGradient id="cgShieldBorder" x1="11" y1="9" x2="53" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="55%" stop-color="#0284C7"/>
+        <stop offset="100%" stop-color="#334155"/>
+      </linearGradient>
+      <linearGradient id="cgEyeCyan" x1="15" y1="22" x2="49" y2="32" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#BAE6FD"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
+      </linearGradient>
+      <symbol id="sentinel-owl-logo" viewBox="0 0 64 64">
+        <path d="M11 9L23 15L32 12L41 15L53 9L55 27L48 44L32 58L16 44L9 27L11 9Z" fill="url(#cgShieldBg)" stroke="url(#cgShieldBorder)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M14.5 14L23.5 18.2L32 15.8L40.5 18.2L49.5 14" fill="none" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M13.5 14.5L32 27.5L50.5 14.5" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="16,22.5 26.5,27 24,31.5 15,27.8" fill="url(#cgEyeCyan)"/>
+        <polygon points="48,22.5 37.5,27 40,31.5 49,27.8" fill="url(#cgEyeCyan)"/>
+        <circle cx="21.2" cy="27.3" r="1.35" fill="#0B0F19"/>
+        <circle cx="42.8" cy="27.3" r="1.35" fill="#0B0F19"/>
+        <polygon points="32,27.5 35.8,35 32,42.5 28.2,35" fill="#1E293B" stroke="#38BDF8" stroke-width="1.55" stroke-linejoin="round"/>
+        <polygon points="13.5,31.5 25,36.2 28.8,50.5 19,41.8" fill="#111827" stroke="#475569" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="50.5,31.5 39,36.2 35.2,50.5 45,41.8" fill="#111827" stroke="#475569" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="32,45 34.5,50.5 32,54.8 29.5,50.5" fill="#38BDF8" fill-opacity="0.9"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="CheckoutGuard — Accueil">
+        <svg class="brand-owl" role="img" aria-hidden="true"><use href="#sentinel-owl-logo"></use></svg>
+        <span class="brand-name">Checkout<span>Guard</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="fonctionnalites.html" class="nav-link is-active" aria-current="page">Fonctionnalités</a>
+        <a href="securite.html" class="nav-link">Sécurité &amp; RGPD</a>
+        <a href="rapports.html" class="nav-link">Rapports</a>
+        <a href="audit.html" class="nav-link">Audit &amp; FAQ</a>
+        <a href="audit.html" class="btn btn-primary btn-sm nav-cta-mobile">Demander un audit gratuit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="audit.html" class="btn btn-primary btn-sm header-cta-desktop">Demander un audit gratuit</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu-principal" class="page-stage">
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-kicker"><span class="kicker-dot" aria-hidden="true"></span>Constat &amp; Couverture Technique</div>
+        <h1 class="page-title">Pourquoi utiliser CheckoutGuard et ce que l'outil vérifie</h1>
+        <p class="section-intro">
+          Une surveillance classique vérifie si votre serveur répond. CheckoutGuard vérifie si vos clients peuvent réellement acheter sur PC comme sur mobile, tout en auditant votre surface d'exposition HTTP/TLS.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problem-heading">
+      <div class="container">
+        <div class="problem-layout">
+          <div class="problem-editorial">
+            <span class="section-kicker">Le problème en production</span>
+            <h2 id="problem-heading" class="section-heading">
+              Votre site répond HTTP 200, mais plus personne ne peut payer.
+            </h2>
+            <p>
+              Les régressions les plus coûteuses en e-commerce ne provoquent pas de panne serveur : elles surviennent après une mise à jour de thème, d'extension, de bannière cookies ou d'un script tiers.
+            </p>
+            <p>
+              Pendant des heures, vos campagnes publicitaires continuent d'envoyer du trafic qualifié vers un tunnel bloqué.
+            </p>
+            <div class="editorial-quote">
+              <blockquote>
+                « Vos clients ne vous appellent pas quand le paiement bloque : ils partent chez un concurrent. »
+              </blockquote>
+              <span>CheckoutGuard détecte le blocage et vous envoie immédiatement la capture d'écran exacte.</span>
+            </div>
+          </div>
+
+          <div class="diag-table-wrap">
+            <table class="diag-table">
+              <thead>
+                <tr>
+                  <th>Incident concret en production</th>
+                  <th>Monitoring Ping</th>
+                  <th>CheckoutGuard</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="diag-scenario">
+                    <strong>Bouton « Ajouter au panier » cassé</strong>
+                    <span>Une mise à jour de thème ou d'application modifie le DOM ou provoque un conflit silencieux.</span>
+                  </td>
+                  <td><span class="tag-blind">200 OK (Aveugle)</span></td>
+                  <td><span class="tag-detected">Alerte + Capture</span></td>
+                </tr>
+                <tr>
+                  <td class="diag-scenario">
+                    <strong>Bannière cookies ou pop-up qui masque le paiement Mobile</strong>
+                    <span>Une modale newsletter ou CMP recouvre le bouton de validation sur l'écran d'un smartphone.</span>
+                  </td>
+                  <td><span class="tag-blind">200 OK (Aveugle)</span></td>
+                  <td><span class="tag-detected">Bloqué iPhone 13</span></td>
+                </tr>
+                <tr>
+                  <td class="diag-scenario">
+                    <strong>Script de paiement bloqué par une erreur JavaScript</strong>
+                    <span>Échec de chargement de Stripe, PayPal, Mollie ou Alma à l'étape finale.</span>
+                  </td>
+                  <td><span class="tag-blind">200 OK (Aveugle)</span></td>
+                  <td><span class="tag-detected">Erreur JS capturée</span></td>
+                </tr>
+                <tr>
+                  <td class="diag-scenario">
+                    <strong>Certificat SSL expiré</strong>
+                    <span>Affiche un écran rouge bloquant aux visiteurs et suspend les campagnes Ads.</span>
+                  </td>
+                  <td><span class="tag-blind">Souvent tardif</span></td>
+                  <td><span class="tag-detected">Alerte à J-14</span></td>
+                </tr>
+                <tr>
+                  <td class="diag-scenario">
+                    <strong>Fichier sensible exposé publiquement</strong>
+                    <span>Exposition involontaire d'un fichier <code>.env</code>, <code>.git/config</code> ou <code>debug.log</code>.</span>
+                  </td>
+                  <td><span class="tag-blind">Non vérifié</span></td>
+                  <td><span class="tag-detected">Détecté aussitôt</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pillars-heading">
+      <div class="container">
+        <span class="section-kicker">Les 4 piliers de l'outil</span>
+        <h2 id="pillars-heading" class="section-heading">Ce que CheckoutGuard exécute à chaque contrôle</h2>
+
+        <div class="specs-stack">
+          <div class="spec-row">
+            <div class="spec-prose">
+              <h3>1. Surveillance du tunnel d'achat 24h/24 (Desktop &amp; Mobile)</h3>
+              <p>
+                Un navigateur réel automatisé (Playwright) visite votre boutique sur ordinateur et sur smartphone afin de valider le parcours complet jusqu'au paiement.
+              </p>
+              <ul class="spec-bullets">
+                <li>Double exécution systématique sur <strong>PC (1920×1080)</strong> et <strong>iPhone 13 (390×844)</strong>.</li>
+                <li>Fermeture automatique des bannières cookies/pop-ups, ajout produit au panier et confirmation d'accès à l'étape paiement avec <strong>capture d'écran de preuve</strong>.</li>
+                <li>Détection des erreurs JavaScript critiques en console (<code>pageerror</code>) et des requêtes réseau <code>5xx</code> ou scripts de paiement en échec.</li>
+              </ul>
+            </div>
+            <div class="spec-technical">
+              <div class="tech-sheet">
+                <div class="tech-sheet-head">
+                  <span>funnel_check.py</span>
+                  <span>Playwright</span>
+                </div>
+                <div class="tech-sheet-row">
+                  <span class="tech-sheet-key">Profil Desktop</span>
+                  <span class="tech-sheet-val">1920 × 1080 px</span>
+                </div>
+                <div class="tech-sheet-row">
+                  <span class="tech-sheet-key">Profil Mobile</span>
+                  <span class="tech-sheet-val">iPhone 13 (390 × 844)</span>
+                </div>
+                <div class="tech-sheet-row">
+                  <span class="tech-sheet-key">CMP &amp; Pop-ups</span>
+                  <span class="tech-sheet-val ok">Fermeture auto</span>
+                </div>
+                <div class="tech-sheet-row">
+                  <span class="tech-sheet-key">Preuve visuelle</span>
+                  <span class="tech-sheet-val ok">PNG intégré au rapport</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-row">
+            <div class="spec-prose">
+              <h3>2. Audit de surface d'exposition &amp; Cybersécurité</h3>
+              <p>
+                Chaque passage évalue la configuration HTTP/TLS de votre serveur sur un score de 100 points et vérifie qu'aucun fichier critique n'est accessible publiquement.
+              </p>
+              <ul class="spec-bullets">
+                <li>Certificat <strong>SSL/TLS</strong> : validité, émetteur et <strong>alerte préventive dès qu'il reste moins de 14 jours</strong>.</li>
+                <li>Disponibilité HTTP et mesure du temps de réponse serveur (<strong>TTFB</strong>).</li>
+                <li>En-têtes HTTP de sécurité : <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>, <code>X-Frame-Options</code> et <code>X-Content-Type-Options</code>.</li>
+                <li>Détection des fichiers sensibles (<code>.env</code>, <code>.git/config</code>, <code>wp-config.php.bak</code>, <code>debug.log</code>) avec filtrage anti faux-positifs.</li>
+              </ul>
+            </div>
+            <div class="spec-technical">
+              <div class="tech-sheet">
+                <div class="tech-sheet-head">
+                  <span>security_check.py</span>
+                  <span>Score / 100</span>
+                </div>
+                <div class="tech-sheet-row">
+                  <span class="tech-sheet-key">Alerte SSL/TLS</span>
+                  <span class="tech-sheet-val">&lt; 14 jours</span>
+                </div>
+                <div class="tech-sheet-row">
+                  <span class="tech-sheet-key">En-têtes HTTP</span>
+                  <span class="tech-sheet-val">HSTS, CSP, XFO, XCTO</span>
+                </div>
+                <div class="tech-sheet-row">
+                  <span class="tech-sheet-key">Fichiers sensibles</span>
+                  <span class="tech-sheet-val">.env, .git, backups, logs</span>
+                </div>
+                <div class="tech-sheet-row">
+                  <span class="tech-sheet-key">Anti faux-positifs</span>
+                  <span class="tech-sheet-val ok">Signature mémoire ≤ 4 Ko</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-split-two">
+            <div class="spec-half">
+              <h3>3. Alertes instantanées multi-canaux</h3>
+              <p>
+                Dès qu'une anomalie critique survient, même en plein milieu du mois, vous êtes alerté sur le champ sans avoir à surveiller un tableau de bord.
+              </p>
+              <ul class="spec-bullets">
+                <li>Notification immédiate par <strong>E-mail (SMTP)</strong> et webhook <strong>Discord / Slack</strong>.</li>
+                <li><strong>Rapport HTML autonome en pièce jointe</strong> avec capture d'écran exacte de l'erreur pour corriger en quelques minutes.</li>
+              </ul>
+            </div>
+            <div class="spec-half">
+              <h3>4. Historique &amp; Bilan mensuel consolidé (30 jours)</h3>
+              <p>
+                Chaque mois, recevez une vue claire de la fiabilité réelle de votre boutique sur les 30 derniers jours glissants.
+              </p>
+              <ul class="spec-bullets">
+                <li>Taux de disponibilité global (<strong>Uptime %</strong>) et fiabilité Desktop vs Mobile.</li>
+                <li>Temps moyen de parcours, <strong>TTFB moyen</strong> et journal horodaté complet des incidents.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-page-bar">
+          <div>
+            <strong>Étape suivante : Sécurité &amp; Conformité RGPD</strong>
+            <span>Découvrez comment CheckoutGuard opère en boîte noire sans aucune donnée client.</span>
+          </div>
+          <a href="securite.html" class="btn btn-primary btn-sm">Voir la sécurité &amp; RGPD →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link">
+            <svg class="brand-owl" role="img" aria-hidden="true"><use href="#sentinel-owl-logo"></use></svg>
+            <span class="brand-name">Checkout<span>Guard</span></span>
+          </a>
+          <p class="footer-desc">
+            Surveillance automatisée des tunnels d'achat e-commerce (PC &amp; Mobile) et contrôle continu de surface d'exposition HTTP/TLS.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="fonctionnalites.html">Fonctionnalités</a></li>
+            <li><a href="securite.html">Sécurité &amp; RGPD</a></li>
+            <li><a href="rapports.html">Rapports</a></li>
+            <li><a href="audit.html">Audit gratuit &amp; FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Garanties</h4>
+          <ul class="footer-links">
+            <li>Fonctionnement 100 % externe</li>
+            <li>Aucun plugin ni script injecté</li>
+            <li>Zéro donnée personnelle (RGPD)</li>
+            <li>Arrêt strict avant paiement</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compatibilité</h4>
+          <ul class="footer-links">
+            <li>Shopify, WooCommerce, PrestaShop</li>
+            <li>Boutiques sur-mesure</li>
+            <li>Stripe, PayPal, Mollie, Adyen, Alma</li>
+            <li><a href="audit.html" style="color:#38BDF8;">Demander un audit gratuit →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CheckoutGuard. Tous droits réservés.</span>
+        <span>Surveillance passive non-intrusive • Conforme RGPD (0 PII)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

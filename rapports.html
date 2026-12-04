@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapports &amp; Fonctionnement — CheckoutGuard</title>
+  <meta name="description" content="Mise en place en 3 étapes et aperçu interactif d'un rapport d'audit HTML autonome généré par CheckoutGuard.">
+  <meta name="theme-color" content="#060912">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a href="#contenu-principal" class="skip-link">Aller au contenu principal</a>
+
+  <div class="neon-bg" aria-hidden="true">
+    <div class="neon-orb neon-orb-1"></div>
+    <div class="neon-orb neon-orb-2"></div>
+    <div class="neon-orb neon-orb-3"></div>
+    <div class="neon-beam neon-beam-1"></div>
+    <div class="neon-beam neon-beam-2"></div>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="cgShieldBg" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#1E293B"/>
+        <stop offset="100%" stop-color="#0B0F19"/>
+      </linearGradient>
+      <linearGradient id="cgShieldBorder" x1="11" y1="9" x2="53" y2="58" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#38BDF8"/>
+        <stop offset="55%" stop-color="#0284C7"/>
+        <stop offset="100%" stop-color="#334155"/>
+      </linearGradient>
+      <linearGradient id="cgEyeCyan" x1="15" y1="22" x2="49" y2="32" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#BAE6FD"/>
+        <stop offset="100%" stop-color="#38BDF8"/>
+      </linearGradient>
+      <symbol id="sentinel-owl-logo" viewBox="0 0 64 64">
+        <path d="M11 9L23 15L32 12L41 15L53 9L55 27L48 44L32 58L16 44L9 27L11 9Z" fill="url(#cgShieldBg)" stroke="url(#cgShieldBorder)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M14.5 14L23.5 18.2L32 15.8L40.5 18.2L49.5 14" fill="none" stroke="#334155" stroke-width="1.1" stroke-linejoin="round"/>
+        <path d="M13.5 14.5L32 27.5L50.5 14.5" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="16,22.5 26.5,27 24,31.5 15,27.8" fill="url(#cgEyeCyan)"/>
+        <polygon points="48,22.5 37.5,27 40,31.5 49,27.8" fill="url(#cgEyeCyan)"/>
+        <circle cx="21.2" cy="27.3" r="1.35" fill="#0B0F19"/>
+        <circle cx="42.8" cy="27.3" r="1.35" fill="#0B0F19"/>
+        <polygon points="32,27.5 35.8,35 32,42.5 28.2,35" fill="#1E293B" stroke="#38BDF8" stroke-width="1.55" stroke-linejoin="round"/>
+        <polygon points="13.5,31.5 25,36.2 28.8,50.5 19,41.8" fill="#111827" stroke="#475569" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="50.5,31.5 39,36.2 35.2,50.5 45,41.8" fill="#111827" stroke="#475569" stroke-width="1.35" stroke-linejoin="round"/>
+        <polygon points="32,45 34.5,50.5 32,54.8 29.5,50.5" fill="#38BDF8" fill-opacity="0.9"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="CheckoutGuard — Accueil">
+        <svg class="brand-owl" role="img" aria-hidden="true"><use href="#sentinel-owl-logo"></use></svg>
+        <span class="brand-name">Checkout<span>Guard</span></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="fonctionnalites.html" class="nav-link">Fonctionnalités</a>
+        <a href="securite.html" class="nav-link">Sécurité &amp; RGPD</a>
+        <a href="rapports.html" class="nav-link is-active" aria-current="page">Rapports</a>
+        <a href="audit.html" class="nav-link">Audit &amp; FAQ</a>
+        <a href="audit.html" class="btn btn-primary btn-sm nav-cta-mobile">Demander un audit gratuit</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="audit.html" class="btn btn-primary btn-sm header-cta-desktop">Demander un audit gratuit</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu-principal" class="page-stage">
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-kicker"><span class="kicker-dot" aria-hidden="true"></span>Déploiement &amp; Livrable Client</div>
+        <h1 class="page-title">Comment ça marche et aperçu d'un rapport d'audit</h1>
+        <p class="section-intro">
+          Mise en service en moins de 5 minutes sans intégration technique, puis génération de rapports HTML autonomes consultables hors-ligne sur n'importe quel navigateur.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-heading">
+      <div class="container">
+        <span class="section-kicker">3 étapes simples</span>
+        <h2 id="how-heading" class="section-heading" style="margin-bottom:1.5rem;">Opérationnel sans toucher à votre boutique</h2>
+
+        <div class="steps-row">
+          <div class="step-item">
+            <span class="step-meta">ÉTAPE 01 • MOINS DE 5 MIN</span>
+            <h3>Partagez simplement votre URL</h3>
+            <p>Indiquez l'adresse publique de votre boutique et l'e-mail ou canal Slack/Discord destinataire des alertes. Aucun accès back-office n'est demandé.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-meta">ÉTAPE 02 • SURVEILLANCE 24/7</span>
+            <h3>La sentinelle veille jour et nuit</h3>
+            <p>Les contrôles Playwright testent régulièrement votre tunnel sur PC et iPhone 13 en parallèle de l'audit SSL, TTFB, en-têtes HTTP et fichiers exposés.</p>
+          </div>
+          <div class="step-item">
+            <span class="step-meta">ÉTAPE 03 • ACTION IMMÉDIATE</span>
+            <h3>Agissez avant de perdre des ventes</h3>
+            <p>Recevez une alerte instantanée avec preuve visuelle au moindre blocage, complétée chaque mois par votre bilan consolidé sur 30 jours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="report-heading">
+      <div class="container">
+        <div class="report-header-bar">
+          <div>
+            <span class="section-kicker">Aperçu interactif</span>
+            <h2 id="report-heading" class="section-heading">Rapport HTML autonome CheckoutGuard</h2>
+            <p class="section-intro">
+              Basculez entre un contrôle nominal et une détection d'incident critique pour voir le rendu exact transmis par e-mail ou Slack/Discord.
+            </p>
+          </div>
+
+          <div class="report-mode-switch" role="group" aria-label="Scénario du rapport d'audit">
+            <button type="button" class="report-mode-btn is-active" data-report-mode="healthy">Rapport nominal (95/100)</button>
+            <button type="button" class="report-mode-btn" data-report-mode="incident">Alerte mobile détectée</button>
+          </div>
+        </div>
+
+        <div class="report-mockup" role="region" aria-label="Exemple de rapport HTML CheckoutGuard">
+          <div class="report-browser-chrome">
+            <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="report-file-badge" id="report-filename">audit_maison-nordique_2026-12-03.html — Fichier HTML autonome</span>
+          </div>
+
+          <div class="report-body">
+            <div class="report-exec-header">
+              <div class="report-exec-brand">
+                <svg class="report-owl-icon" role="img" aria-hidden="true"><use href="#sentinel-owl-logo"></use></svg>
+                <div>
+                  <h3>CheckoutGuard — Rapport d'Audit E-Commerce &amp; Sécurité</h3>
+                  <p>Client : <strong>Maison Nordique</strong> (<span class="mono" style="color:#38BDF8;">https://www.maison-nordique.fr</span>) • Généré automatiquement</p>
+                </div>
+              </div>
+              <span class="report-status-pill" id="report-status-pill">✓ Tunnel &amp; Surface Opérationnels</span>
+            </div>
+
+            <div class="report-alert-box" id="report-alert-banner" role="status" aria-live="polite">
+              <h4>Alertes Prioritaires (2)</h4>
+              <ul>
+                <li>Tunnel Mobile (iPhone 13) bloqué à l'étape Checkout : modale promotionnelle superposée au bouton de validation.</li>
+                <li>Erreur console JS capturée sur le profil Mobile (<code>TypeError: Cannot read properties of null</code>).</li>
+              </ul>
+            </div>
+
+            <div class="report-kpi-grid">
+              <div class="report-kpi-card">
+                <div class="report-kpi-label">Score Surface Sécurité</div>
+                <div class="report-kpi-val is-ok" id="rkpi-score">95 / 100</div>
+                <div class="report-kpi-sub">1 en-tête manquant • 0 fichier exposé</div>
+              </div>
+              <div class="report-kpi-card">
+                <div class="report-kpi-label">Tunnel Desktop (1920x1080)</div>
+                <div class="report-kpi-val is-ok">VALIDÉ</div>
+                <div class="report-kpi-sub">Temps parcours : 2.4s • 0 erreur JS</div>
+              </div>
+              <div class="report-kpi-card">
+                <div class="report-kpi-label">Tunnel Mobile (iPhone 13)</div>
+                <div class="report-kpi-val is-ok" id="rkpi-mobile-status">VALIDÉ</div>
+                <div class="report-kpi-sub" id="rkpi-mobile-sub">Temps parcours : 3.1s • 0 erreur JS</div>
+              </div>
+              <div class="report-kpi-card">
+                <div class="report-kpi-label">Disponibilité &amp; SSL/TLS</div>
+                <div class="report-kpi-val is-cyan">210 ms</div>
+                <div class="report-kpi-sub">HTTP 200 • SSL valide (82j restants)</div>
+              </div>
+            </div>
+
+            <div class="report-captures-grid">
+              <div class="report-panel">
+                <div class="report-panel-head">
+                  <h4>Profil DESKTOP — 1920×1080</h4>
+                  <span class="report-mini-badge">PAIEMENT ATTEINT (2.4s)</span>
+                </div>
+                <ul class="report-steps">
+                  <li><strong class="mono">OUVERTURE :</strong> Page chargée, bannière cookies fermée.</li>
+                  <li><strong class="mono">PANIER :</strong> Ajout produit validé sans erreur console.</li>
+                  <li><strong class="mono">PAIEMENT :</strong> Redirection Stripe Checkout détectée.</li>
+                </ul>
+                <div class="capture-frame">
+                  <div class="capture-url-bar">
+                    <span>checkout.stripe.com/c/pay/cs_live_...</span>
+                    <span style="color:#10B981;">1920×1080</span>
+                  </div>
+                  <div class="capture-checkout-ui">
+                    <div class="mock-box">
+                      <div class="mock-line w-60"></div>
+                      <div class="mock-line w-80"></div>
+                      <div class="mock-line w-40"></div>
+                      <div style="margin-top:0.55rem;font-family:var(--font-mono);font-size:0.68rem;color:#94A3B8;">1 article • 89,00 €</div>
+                    </div>
+                    <div class="mock-stripe-frame">
+                      <div style="font-family:var(--font-mono);font-size:0.62rem;color:#10B981;margin-bottom:0.3rem;">Formulaire Stripe actif</div>
+                      <div class="mock-input">Carte bancaire (non remplie)</div>
+                      <div class="mock-pay-btn">Payer 89,00 €</div>
+                    </div>
+                  </div>
+                  <div class="playwright-stamp">Capture enregistrée à l'étape paiement — Arrêt sans validation</div>
+                </div>
+              </div>
+
+              <div class="report-panel">
+                <div class="report-panel-head">
+                  <h4>Profil MOBILE — iPhone 13</h4>
+                  <span class="report-mini-badge" id="report-mobile-badge">PAIEMENT ATTEINT (3.1s)</span>
+                </div>
+                <ul class="report-steps">
+                  <li><strong class="mono">OUVERTURE :</strong> Viewport 390×844 chargé, CMP fermée.</li>
+                  <li><strong class="mono">PANIER :</strong> Ajout au panier mobile validé.</li>
+                  <li id="report-mobile-step3"><strong class="mono">PAIEMENT :</strong> Accès au formulaire mobile confirmé.</li>
+                </ul>
+                <div class="capture-frame capture-frame-mobile">
+                  <div class="capture-url-bar">
+                    <span>maison-nordique.fr/checkout</span>
+                    <span style="color:#38BDF8;">390×844</span>
+                  </div>
+                  <div class="capture-checkout-ui-mobile">
+                    <div class="mock-box">
+                      <div class="mock-line w-80"></div>
+                      <div class="mock-line w-40"></div>
+                    </div>
+                    <div class="mock-stripe-frame">
+                      <div class="mock-input">Apple Pay / Carte</div>
+                      <div class="mock-pay-btn">Valider et payer</div>
+                    </div>
+                    <div class="mobile-blocking-popup" id="mobile-blocking-overlay">
+                      <span class="report-mini-badge is-crit" style="margin-bottom:0.35rem;">ÉCHEC CLIC</span>
+                      <strong style="font-size:0.75rem;color:#F8FAFC;margin-bottom:0.2rem;">Pop-up Newsletter mobile</strong>
+                      <span style="font-size:0.67rem;color:#FCA5A5;">Bouton de paiement masqué sur l'écran iPhone 13.</span>
+                    </div>
+                  </div>
+                  <div class="playwright-stamp" id="report-mobile-stamp">Capture mobile validée</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="report-bottom-grid">
+              <div class="report-panel">
+                <div class="report-panel-head">
+                  <h4>Surface d'exposition HTTP &amp; SSL</h4>
+                  <span class="report-mini-badge">Let's Encrypt (82j)</span>
+                </div>
+                <table class="headers-table">
+                  <thead>
+                    <tr>
+                      <th>Élément contrôlé</th>
+                      <th>Résultat</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><code>Strict-Transport-Security</code></td><td><span class="report-mini-badge">Présent</span></td></tr>
+                    <tr><td><code>X-Frame-Options</code></td><td><span class="report-mini-badge">SAMEORIGIN</span></td></tr>
+                    <tr><td><code>X-Content-Type-Options</code></td><td><span class="report-mini-badge">nosniff</span></td></tr>
+                    <tr><td><code>Content-Security-Policy</code></td><td><span class="report-mini-badge is-warn">Manquant (-5 pts)</span></td></tr>
+                    <tr><td>Fichiers sensibles (<code>.env</code>, <code>.git/config</code>…)</td><td><span class="report-mini-badge">0 exposé / 4 testés</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="report-panel">
+                <div class="report-panel-head">
+                  <h4>Bilan consolidé (30 derniers jours)</h4>
+                  <span class="report-mini-badge" id="report-uptime-badge">99.8 % Uptime</span>
+                </div>
+                <p style="font-size:0.8rem;color:var(--text-muted);">
+                  179 / 180 contrôles réussis • TTFB moyen : <strong class="mono" style="color:#F8FAFC;">214 ms</strong>
+                </p>
+                <div class="uptime-bars" aria-label="Disponibilité sur 30 jours">
+                  <span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span>
+                  <span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span>
+                  <span class="uptime-bar"></span><span class="uptime-bar is-warn"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span>
+                  <span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span>
+                  <span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span>
+                  <span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar"></span><span class="uptime-bar" id="uptime-bar-today"></span>
+                </div>
+                <div class="uptime-meta">
+                  <span>J-30</span>
+                  <span>PC : 100 % · Mobile : 99.4 %</span>
+                  <span>Aujourd'hui</span>
+                </div>
+                <div style="margin-top:0.85rem;padding-top:0.75rem;border-top:1px solid rgba(51,65,85,0.6);font-size:0.78rem;color:var(--text-muted);" id="report-incident-log-summary">
+                  Journal sur 30j : aucun blocage critique de tunnel enregistré.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="next-page-bar">
+          <div>
+            <strong>Prêt à tester votre propre boutique ?</strong>
+            <span>Demandez un audit visuel gratuit et consultez la FAQ complète.</span>
+          </div>
+          <a href="audit.html" class="btn btn-primary btn-sm">Demander mon audit gratuit →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand-link">
+            <svg class="brand-owl" role="img" aria-hidden="true"><use href="#sentinel-owl-logo"></use></svg>
+            <span class="brand-name">Checkout<span>Guard</span></span>
+          </a>
+          <p class="footer-desc">
+            Surveillance automatisée des tunnels d'achat e-commerce (PC &amp; Mobile) et contrôle continu de surface d'exposition HTTP/TLS.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="fonctionnalites.html">Fonctionnalités</a></li>
+            <li><a href="securite.html">Sécurité &amp; RGPD</a></li>
+            <li><a href="rapports.html">Rapports</a></li>
+            <li><a href="audit.html">Audit gratuit &amp; FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Garanties</h4>
+          <ul class="footer-links">
+            <li>Fonctionnement 100 % externe</li>
+            <li>Aucun plugin ni script injecté</li>
+            <li>Zéro donnée personnelle (RGPD)</li>
+            <li>Arrêt strict avant paiement</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Compatibilité</h4>
+          <ul class="footer-links">
+            <li>Shopify, WooCommerce, PrestaShop</li>
+            <li>Boutiques sur-mesure</li>
+            <li>Stripe, PayPal, Mollie, Adyen, Alma</li>
+            <li><a href="audit.html" style="color:#38BDF8;">Demander un audit gratuit →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CheckoutGuard. Tous droits réservés.</span>
+        <span>Surveillance passive non-intrusive • Conforme RGPD (0 PII)</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
