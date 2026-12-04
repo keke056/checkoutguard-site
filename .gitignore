@@ -1,0 +1,11 @@
+# Fichiers système & éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Fichiers temporaires
+_tmp_*
+*.log
