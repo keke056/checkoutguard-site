@@ -215,7 +215,7 @@
 
       probeMobileTime.textContent = 'En attente';
       probeMobileTime.className = 'probe-timing';
-      probeMobileFlow.innerHTML = '<span class="flow-step">Profil iPhone 13 en file…</span>';
+      probeMobileFlow.innerHTML = '<span class="flow-step">Profil Mobile en file…</span>';
 
       consoleLogText.textContent = 'Étape 1/3 : Navigation Desktop & ajout au panier…';
 
@@ -228,8 +228,8 @@
             '<span class="flow-step flow-step-ok">Checkout atteint (Stripe)</span>';
 
           probeMobileTime.textContent = '…';
-          probeMobileFlow.innerHTML = '<span class="flow-step">Test iPhone 13 & fermeture CMP…</span>';
-          consoleLogText.textContent = 'Étape 2/3 : Vérification du parcours Mobile (iPhone 13)…';
+          probeMobileFlow.innerHTML = '<span class="flow-step">Test Mobile & fermeture CMP…</span>';
+          consoleLogText.textContent = 'Étape 2/3 : Vérification du parcours Mobile…';
         }, 520)
       );
 
@@ -336,7 +336,7 @@
         reportUptimeBadge.className = 'report-mini-badge is-crit';
 
         reportIncidentLogSummary.textContent =
-          'Journal sur 30j : 1 incident critique détecté aujourd’hui (tunnel iPhone 13 bloqué).';
+          'Journal sur 30j : 1 incident critique détecté aujourd’hui (tunnel Mobile bloqué).';
       }
     }
 

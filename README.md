@@ -1,6 +1,6 @@
 # CheckoutGuard — Site Vitrine (Multi-Pages & 100 % Hors-Ligne)
 
-Site vitrine statique en HTML5, CSS3 et JavaScript vanilla (aucune dépendance externe, 100 % fonctionnel hors-ligne) présentant **CheckoutGuard**, outil automatisé de surveillance des tunnels d'achat e-commerce (PC & Mobile iPhone 13) et d'audit HTTP/TLS.
+Site vitrine statique en HTML5, CSS3 et JavaScript vanilla (aucune dépendance externe, 100 % fonctionnel hors-ligne) présentant **CheckoutGuard**, outil automatisé de surveillance des tunnels d'achat e-commerce (PC & Mobile) et d'audit HTTP/TLS.
 
 ## Pages du site
 
