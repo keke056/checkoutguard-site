@@ -485,4 +485,30 @@
       });
     }
   }
+
+  /* ==========================================================================
+     6. Bascule Mensuel / Annuel (Page Tarifs)
+     ========================================================================== */
+  const billingBtns = document.querySelectorAll('[data-billing]');
+  if (billingBtns.length > 0) {
+    const priceValues = document.querySelectorAll('.pricing-value');
+    const priceNotes = document.querySelectorAll('.pricing-note');
+
+    billingBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-billing');
+        billingBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+
+        priceValues.forEach((el) => {
+          const next = el.getAttribute(`data-${mode}`);
+          if (next) el.textContent = next;
+        });
+
+        priceNotes.forEach((el) => {
+          const nextNote = el.getAttribute(`data-${mode}-note`);
+          if (nextNote) el.textContent = nextNote;
+        });
+      });
+    });
+  }
 })();

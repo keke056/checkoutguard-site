@@ -2241,3 +2241,221 @@ main.page-stage.is-leaving {
     padding: 1.1rem;
   }
 }
+
+/* ==========================================================================
+   Page Tarifs (3 Abonnements : Essentiel, Business, Agence)
+   ========================================================================== */
+
+.billing-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.billing-switch {
+  display: inline-flex;
+  background: rgba(11, 15, 25, 0.85);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.24rem;
+  gap: 0.24rem;
+}
+
+.billing-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 600;
+  padding: 0.46rem 0.9rem;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.billing-btn:hover {
+  color: var(--text-main);
+}
+
+.billing-btn.is-active {
+  background: var(--blue-soft);
+  color: var(--blue-bright);
+  border-color: var(--blue-neon);
+}
+
+.billing-discount {
+  color: #34D399;
+  font-size: 0.71rem;
+  margin-left: 0.25rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  align-items: stretch;
+}
+
+.pricing-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.65rem;
+  position: relative;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.pricing-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.pricing-card.is-featured {
+  background: rgba(15, 23, 42, 0.92);
+  border-color: var(--blue-neon);
+  box-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.8), 0 0 36px -12px rgba(56, 189, 248, 0.24);
+}
+
+.pricing-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.pricing-tier {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--blue-neon);
+  font-weight: 600;
+}
+
+.pricing-badge {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #060912;
+  background: var(--blue-neon);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.pricing-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.pricing-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.35rem;
+  min-height: 2.8em;
+}
+
+.pricing-price-block {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1.35rem;
+}
+
+.pricing-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.pricing-value {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-main);
+  font-family: var(--font-sans);
+}
+
+.pricing-period {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.pricing-note {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.pricing-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.89rem;
+  color: var(--text-body);
+  line-height: 1.5;
+}
+
+.pricing-features svg {
+  width: 16px;
+  height: 16px;
+  color: var(--ok);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.pricing-cta {
+  width: 100%;
+}
+
+.pricing-footnote {
+  margin-top: 2rem;
+  padding: 1.15rem 1.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.footer-contact-link {
+  color: var(--blue-neon);
+  font-family: var(--font-mono);
+  font-size: 0.83rem;
+}
+
+.footer-contact-link:hover {
+  color: var(--blue-bright);
+  text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pricing-desc {
+    min-height: auto;
+  }
+}
