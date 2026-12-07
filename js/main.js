@@ -662,4 +662,73 @@
       });
     }
   }
+
+  /* ==========================================================================
+     8. Pop-up de consentement Cookies (Accepter / Refuser)
+     ========================================================================== */
+  const COOKIE_KEY = 'cg_cookie_consent';
+
+  function createCookieBanner() {
+    if (document.getElementById('cg-cookie-banner')) return document.getElementById('cg-cookie-banner');
+
+    const banner = document.createElement('aside');
+    banner.id = 'cg-cookie-banner';
+    banner.className = 'cookie-banner';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'Gestion des cookies');
+    banner.innerHTML =
+      '<div class="cookie-banner-head">' +
+        '<span class="cookie-banner-title">Cookies &amp; Confidentialité</span>' +
+      '</div>' +
+      '<p>' +
+        'CheckoutGuard utilise uniquement le stockage technique nécessaire au bon fonctionnement du site (aucun traceur publicitaire). ' +
+        'Consultez notre <a href="confidentialite.html">politique de confidentialité</a>.' +
+      '</p>' +
+      '<div class="cookie-banner-actions">' +
+        '<button type="button" class="btn btn-outline btn-sm" id="cg-cookie-reject">Tout refuser</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" id="cg-cookie-accept">Tout accepter</button>' +
+      '</div>';
+
+    document.body.appendChild(banner);
+
+    const hideBanner = (choice) => {
+      try {
+        localStorage.setItem(COOKIE_KEY, choice);
+      } catch {
+        // Ignorer si stockage bloqué
+      }
+      banner.classList.remove('is-visible');
+    };
+
+    banner.querySelector('#cg-cookie-reject').addEventListener('click', () => hideBanner('rejected'));
+    banner.querySelector('#cg-cookie-accept').addEventListener('click', () => hideBanner('accepted'));
+
+    return banner;
+  }
+
+  function showCookieBanner() {
+    const banner = createCookieBanner();
+    requestAnimationFrame(() => {
+      banner.classList.add('is-visible');
+    });
+  }
+
+  let savedConsent = null;
+  try {
+    savedConsent = localStorage.getItem(COOKIE_KEY);
+  } catch {
+    savedConsent = null;
+  }
+
+  if (!savedConsent) {
+    setTimeout(showCookieBanner, 250);
+  }
+
+  const openCookieBtn = document.getElementById('open-cookie-settings');
+  if (openCookieBtn) {
+    openCookieBtn.addEventListener('click', showCookieBanner);
+  }
+  document.querySelectorAll('[data-open-cookies]').forEach((btn) => {
+    btn.addEventListener('click', showCookieBanner);
+  });
 })();
