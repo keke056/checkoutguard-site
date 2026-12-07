@@ -7,6 +7,8 @@
 (function () {
   'use strict';
 
+  const API_BASE_URL = 'https://api.checkoutguard.fr';
+
   /* ==========================================================================
      1. Transitions fluides en mode flou entre pages HTML
      ========================================================================== */
@@ -439,7 +441,9 @@
       workEmailError.textContent = '';
     });
 
-    auditForm.addEventListener('submit', (event) => {
+    const auditSubmitBtn = auditForm.querySelector('button[type="submit"]');
+
+    auditForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       const urlCheck = normalizeAndValidateUrl(shopUrlInput.value);
       const emailCheck = validateEmail(workEmailInput.value);
@@ -470,10 +474,44 @@
         return;
       }
 
-      confirmUrl.textContent = urlCheck.normalized;
-      confirmEmail.textContent = emailCheck.normalized;
-      auditForm.style.display = 'none';
-      auditSuccess.classList.add('is-visible');
+      const originalLabel = auditSubmitBtn ? auditSubmitBtn.textContent : '';
+      if (auditSubmitBtn) {
+        auditSubmitBtn.disabled = true;
+        auditSubmitBtn.textContent = 'Lancement de l’audit en cours…';
+      }
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/audit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            shop_url: urlCheck.normalized,
+            work_email: emailCheck.normalized
+          })
+        });
+
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          const errMsg =
+            payload.detail ||
+            'Impossible de lancer l’audit pour le moment. Veuillez réessayer dans quelques instants.';
+          workEmailError.textContent = errMsg;
+          return;
+        }
+
+        confirmUrl.textContent = urlCheck.normalized;
+        confirmEmail.textContent = emailCheck.normalized;
+        auditForm.style.display = 'none';
+        auditSuccess.classList.add('is-visible');
+      } catch {
+        workEmailError.textContent =
+          'Serveur momentanément injoignable. Vous pouvez également demander votre audit à checkout.tools@gmail.com.';
+      } finally {
+        if (auditSubmitBtn) {
+          auditSubmitBtn.disabled = false;
+          auditSubmitBtn.textContent = originalLabel;
+        }
+      }
     });
 
     if (resetAuditBtn) {
@@ -487,12 +525,13 @@
   }
 
   /* ==========================================================================
-     6. Bascule Mensuel / Annuel (Page Tarifs)
+     6. Bascule Mensuel / Annuel + Mise à jour des liens Stripe (Page Tarifs)
      ========================================================================== */
   const billingBtns = document.querySelectorAll('[data-billing]');
   if (billingBtns.length > 0) {
     const priceValues = document.querySelectorAll('.pricing-value');
     const priceNotes = document.querySelectorAll('.pricing-note');
+    const pricingCtas = document.querySelectorAll('.pricing-cta[data-monthly-href]');
 
     billingBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -508,12 +547,17 @@
           const nextNote = el.getAttribute(`data-${mode}-note`);
           if (nextNote) el.textContent = nextNote;
         });
+
+        pricingCtas.forEach((cta) => {
+          const nextHref = cta.getAttribute(`data-${mode}-href`);
+          if (nextHref) cta.setAttribute('href', nextHref);
+        });
       });
     });
   }
 
   /* ==========================================================================
-     7. Formulaire de demande sur-mesure (Page Tarifs)
+     7. Formulaire de demande sur-mesure (Page Tarifs -> /api/contact)
      ========================================================================== */
   const customForm = document.getElementById('custom-plan-form');
   if (customForm) {
@@ -527,6 +571,7 @@
     const customConfirmEmail = document.getElementById('custom-confirm-email');
     const customConfirmShops = document.getElementById('custom-confirm-shops');
     const resetCustomBtn = document.getElementById('reset-custom-form');
+    const customSubmitBtn = customForm.querySelector('button[type="submit"]');
 
     [
       [customEmail, customEmailErr],
@@ -540,7 +585,7 @@
       });
     });
 
-    customForm.addEventListener('submit', (event) => {
+    customForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       let firstInvalid = null;
 
@@ -570,10 +615,43 @@
         return;
       }
 
-      customConfirmEmail.textContent = emailVal;
-      customConfirmShops.textContent = shopsVal;
-      customForm.style.display = 'none';
-      customSuccess.classList.add('is-visible');
+      const originalLabel = customSubmitBtn ? customSubmitBtn.textContent : '';
+      if (customSubmitBtn) {
+        customSubmitBtn.disabled = true;
+        customSubmitBtn.textContent = 'Envoi en cours…';
+      }
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: emailVal,
+            shops: shopsVal,
+            details: detailsVal
+          })
+        });
+
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          customDetailsErr.textContent =
+            payload.detail || 'Erreur lors de l’envoi. Vous pouvez écrire directement à checkout.tools@gmail.com.';
+          return;
+        }
+
+        customConfirmEmail.textContent = emailVal;
+        customConfirmShops.textContent = shopsVal;
+        customForm.style.display = 'none';
+        customSuccess.classList.add('is-visible');
+      } catch {
+        customDetailsErr.textContent =
+          'Serveur momentanément injoignable. Écrivez directement à checkout.tools@gmail.com.';
+      } finally {
+        if (customSubmitBtn) {
+          customSubmitBtn.disabled = false;
+          customSubmitBtn.textContent = originalLabel;
+        }
+      }
     });
 
     if (resetCustomBtn) {
