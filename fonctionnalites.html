@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fonctionnalités &amp; Constat — CheckoutGuard</title>
-  <meta name="description" content="Découvrez pourquoi le monitoring HTTP classique ne suffit plus en e-commerce et comment CheckoutGuard teste votre tunnel d'achat et votre surface HTTP/TLS.">
+  <meta name="description" content="Découvrez pourquoi un simple contrôle de disponibilité ne suffit plus en e-commerce et comment CheckoutGuard vérifie que vos clients peuvent réellement payer sur PC et mobile.">
   <meta name="theme-color" content="#060912">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
@@ -85,10 +85,10 @@
   <main id="contenu-principal" class="page-stage">
     <section class="page-hero">
       <div class="container">
-        <div class="section-kicker"><span class="kicker-dot" aria-hidden="true"></span>Constat &amp; Couverture Technique</div>
+        <div class="section-kicker"><span class="kicker-dot" aria-hidden="true"></span>Constat &amp; Vérifications</div>
         <h1 class="page-title">Pourquoi utiliser CheckoutGuard et ce que l'outil vérifie</h1>
         <p class="section-intro">
-          Une surveillance classique vérifie si votre serveur répond. CheckoutGuard vérifie si vos clients peuvent réellement acheter sur PC comme sur mobile, tout en auditant votre surface d'exposition HTTP/TLS.
+          Un outil classique vérifie seulement si votre site s'affiche. CheckoutGuard vérifie si vos clients peuvent réellement acheter sur ordinateur comme sur smartphone, tout en contrôlant la sécurité de votre boutique.
         </p>
       </div>
     </section>
@@ -97,15 +97,15 @@
       <div class="container">
         <div class="problem-layout">
           <div class="problem-editorial">
-            <span class="section-kicker">Le problème en production</span>
+            <span class="section-kicker">Le problème au quotidien</span>
             <h2 id="problem-heading" class="section-heading">
-              Votre site répond HTTP 200, mais plus personne ne peut payer.
+              Votre site s'affiche normalement, mais plus personne ne peut payer.
             </h2>
             <p>
-              Les régressions les plus coûteuses en e-commerce ne provoquent pas de panne serveur : elles surviennent après une mise à jour de thème, d'extension, de bannière cookies ou d'un script tiers.
+              Les bugs les plus coûteux en e-commerce ne font pas tomber tout le site : ils apparaissent souvent après une mise à jour de design, d'application, de bannière cookies ou d'un outil externe.
             </p>
             <p>
-              Pendant des heures, vos campagnes publicitaires continuent d'envoyer du trafic qualifié vers un tunnel bloqué.
+              Pendant des heures, vos publicités continuent d'amener des clients prêts à acheter sur une page de paiement bloquée.
             </p>
             <div class="editorial-quote">
               <blockquote>
@@ -119,8 +119,8 @@
             <table class="diag-table">
               <thead>
                 <tr>
-                  <th>Incident concret en production</th>
-                  <th>Monitoring Ping</th>
+                  <th>Problème concret sur votre boutique</th>
+                  <th>Outil classique</th>
                   <th>CheckoutGuard</th>
                 </tr>
               </thead>
@@ -128,39 +128,39 @@
                 <tr>
                   <td class="diag-scenario">
                     <strong>Bouton « Ajouter au panier » cassé</strong>
-                    <span>Une mise à jour de thème ou d'application modifie le DOM ou provoque un conflit silencieux.</span>
+                    <span>Une mise à jour du site ou d'une application bloque le bouton sans message visible.</span>
                   </td>
-                  <td><span class="tag-blind">200 OK (Aveugle)</span></td>
+                  <td><span class="tag-blind">Site en ligne (Ne voit rien)</span></td>
                   <td><span class="tag-detected">Alerte + Capture</span></td>
                 </tr>
                 <tr>
                   <td class="diag-scenario">
-                    <strong>Bannière cookies ou pop-up qui masque le paiement Mobile</strong>
-                    <span>Une modale newsletter ou CMP recouvre le bouton de validation sur l'écran d'un smartphone.</span>
+                    <strong>Bannière cookies ou pop-up qui cache le paiement Mobile</strong>
+                    <span>Une fenêtre newsletter ou cookies recouvre le bouton « Payer » sur l'écran d'un téléphone.</span>
                   </td>
-                  <td><span class="tag-blind">200 OK (Aveugle)</span></td>
+                  <td><span class="tag-blind">Site en ligne (Ne voit rien)</span></td>
                   <td><span class="tag-detected">Bloqué Mobile</span></td>
                 </tr>
                 <tr>
                   <td class="diag-scenario">
-                    <strong>Script de paiement bloqué par une erreur JavaScript</strong>
-                    <span>Échec de chargement de Stripe, PayPal, Mollie ou Alma à l'étape finale.</span>
+                    <strong>Moyen de paiement qui ne charge plus</strong>
+                    <span>Stripe, PayPal, Mollie ou Alma plante au moment de régler la commande.</span>
                   </td>
-                  <td><span class="tag-blind">200 OK (Aveugle)</span></td>
-                  <td><span class="tag-detected">Erreur JS capturée</span></td>
+                  <td><span class="tag-blind">Site en ligne (Ne voit rien)</span></td>
+                  <td><span class="tag-detected">Bug détecté</span></td>
                 </tr>
                 <tr>
                   <td class="diag-scenario">
-                    <strong>Certificat SSL expiré</strong>
-                    <span>Affiche un écran rouge bloquant aux visiteurs et suspend les campagnes Ads.</span>
+                    <strong>Cadenas de sécurité expiré (SSL)</strong>
+                    <span>Affiche un avertissement rouge « Site dangereux » aux visiteurs et coupe vos publicités.</span>
                   </td>
-                  <td><span class="tag-blind">Souvent tardif</span></td>
-                  <td><span class="tag-detected">Alerte à J-14</span></td>
+                  <td><span class="tag-blind">Souvent trop tard</span></td>
+                  <td><span class="tag-detected">Alerte 14j avant</span></td>
                 </tr>
                 <tr>
                   <td class="diag-scenario">
-                    <strong>Fichier sensible exposé publiquement</strong>
-                    <span>Exposition involontaire d'un fichier <code>.env</code>, <code>.git/config</code> ou <code>debug.log</code>.</span>
+                    <strong>Fichier confidentiel laissé accessible</strong>
+                    <span>Un fichier interne du site (mots de passe ou réglages techniques) se retrouve visible par erreur.</span>
                   </td>
                   <td><span class="tag-blind">Non vérifié</span></td>
                   <td><span class="tag-detected">Détecté aussitôt</span></td>
@@ -175,42 +175,42 @@
     <section class="section" aria-labelledby="pillars-heading">
       <div class="container">
         <span class="section-kicker">Les 4 piliers de l'outil</span>
-        <h2 id="pillars-heading" class="section-heading">Ce que CheckoutGuard exécute à chaque contrôle</h2>
+        <h2 id="pillars-heading" class="section-heading">Ce que CheckoutGuard vérifie à chaque passage</h2>
 
         <div class="specs-stack">
           <div class="spec-row">
             <div class="spec-prose">
-              <h3>1. Surveillance du tunnel d'achat 24h/24 (Desktop &amp; Mobile)</h3>
+              <h3>1. Surveillance du parcours d'achat 24h/24 (PC &amp; Mobile)</h3>
               <p>
-                Un navigateur réel automatisé (Playwright) visite votre boutique sur ordinateur et sur smartphone afin de valider le parcours complet jusqu'au paiement.
+                Un robot navigue sur votre boutique comme un vrai client, sur ordinateur et sur smartphone, pour s'assurer que l'on peut aller jusqu'au paiement sans blocage.
               </p>
               <ul class="spec-bullets">
-                <li>Double exécution systématique sur <strong>PC (1920×1080)</strong> et <strong>Mobile (390×844)</strong>.</li>
-                <li>Fermeture automatique des bannières cookies/pop-ups, ajout produit au panier et confirmation d'accès à l'étape paiement avec <strong>capture d'écran de preuve</strong>.</li>
-                <li>Détection des erreurs JavaScript critiques en console (<code>pageerror</code>) et des requêtes réseau <code>5xx</code> ou scripts de paiement en échec.</li>
+                <li>Double test systématique sur <strong>ordinateur (grand écran)</strong> et sur <strong>smartphone</strong>.</li>
+                <li>Fermeture automatique des bannières cookies/pop-ups, ajout d'un produit au panier et vérification de la page de paiement avec <strong>capture d'écran de preuve</strong>.</li>
+                <li>Détection des bugs techniques invisibles qui empêchent un bouton de réagir ou un module de paiement de se charger.</li>
               </ul>
             </div>
             <div class="spec-technical">
               <div class="tech-sheet">
                 <div class="tech-sheet-head">
-                  <span>funnel_check.py</span>
-                  <span>Playwright</span>
+                  <span>Test d'achat</span>
+                  <span>Automatique</span>
                 </div>
                 <div class="tech-sheet-row">
-                  <span class="tech-sheet-key">Profil Desktop</span>
-                  <span class="tech-sheet-val">1920 × 1080 px</span>
+                  <span class="tech-sheet-key">Écran PC</span>
+                  <span class="tech-sheet-val">Grand écran (1920×1080)</span>
                 </div>
                 <div class="tech-sheet-row">
-                  <span class="tech-sheet-key">Profil Mobile</span>
-                  <span class="tech-sheet-val">Mobile (390 × 844)</span>
+                  <span class="tech-sheet-key">Écran Mobile</span>
+                  <span class="tech-sheet-val">Smartphone (390×844)</span>
                 </div>
                 <div class="tech-sheet-row">
-                  <span class="tech-sheet-key">CMP &amp; Pop-ups</span>
+                  <span class="tech-sheet-key">Cookies &amp; Pop-ups</span>
                   <span class="tech-sheet-val ok">Fermeture auto</span>
                 </div>
                 <div class="tech-sheet-row">
                   <span class="tech-sheet-key">Preuve visuelle</span>
-                  <span class="tech-sheet-val ok">PNG intégré au rapport</span>
+                  <span class="tech-sheet-val ok">Capture incluse au rapport</span>
                 </div>
               </div>
             </div>
@@ -218,38 +218,38 @@
 
           <div class="spec-row">
             <div class="spec-prose">
-              <h3>2. Audit de surface d'exposition &amp; Cybersécurité</h3>
+              <h3>2. Bilan de sécurité &amp; protection de votre boutique</h3>
               <p>
-                Chaque passage évalue la configuration HTTP/TLS de votre serveur sur un score de 100 points et vérifie qu'aucun fichier critique n'est accessible publiquement.
+                À chaque contrôle, l'outil attribue une note de sécurité sur 100 à votre site et vérifie qu'aucun fichier confidentiel n'est laissé accessible par erreur.
               </p>
               <ul class="spec-bullets">
-                <li>Certificat <strong>SSL/TLS</strong> : validité, émetteur et <strong>alerte préventive dès qu'il reste moins de 14 jours</strong>.</li>
-                <li>Disponibilité HTTP et mesure du temps de réponse serveur (<strong>TTFB</strong>).</li>
-                <li>En-têtes HTTP de sécurité : <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>, <code>X-Frame-Options</code> et <code>X-Content-Type-Options</code>.</li>
-                <li>Détection des fichiers sensibles (<code>.env</code>, <code>.git/config</code>, <code>wp-config.php.bak</code>, <code>debug.log</code>) avec filtrage anti faux-positifs.</li>
+                <li><strong>Cadenas sécurisé (SSL)</strong> : vérification de sa validité et <strong>alerte préventive 14 jours avant son expiration</strong>.</li>
+                <li>Accessibilité du site et mesure de sa <strong>vitesse de réponse</strong>.</li>
+                <li>Vérification des <strong>protections de base du site</strong> contre les attaques courantes et l'usurpation de page.</li>
+                <li>Recherche de <strong>fichiers sensibles exposés par erreur</strong> (réglages internes, sauvegardes ou journaux techniques) sans fausse alerte.</li>
               </ul>
             </div>
             <div class="spec-technical">
               <div class="tech-sheet">
                 <div class="tech-sheet-head">
-                  <span>security_check.py</span>
-                  <span>Score / 100</span>
+                  <span>Contrôle sécurité</span>
+                  <span>Note / 100</span>
                 </div>
                 <div class="tech-sheet-row">
-                  <span class="tech-sheet-key">Alerte SSL/TLS</span>
-                  <span class="tech-sheet-val">&lt; 14 jours</span>
+                  <span class="tech-sheet-key">Cadenas SSL</span>
+                  <span class="tech-sheet-val">Alerte à J-14</span>
                 </div>
                 <div class="tech-sheet-row">
-                  <span class="tech-sheet-key">En-têtes HTTP</span>
-                  <span class="tech-sheet-val">HSTS, CSP, XFO, XCTO</span>
+                  <span class="tech-sheet-key">Protections web</span>
+                  <span class="tech-sheet-val">4 contrôles essentiels</span>
                 </div>
                 <div class="tech-sheet-row">
                   <span class="tech-sheet-key">Fichiers sensibles</span>
-                  <span class="tech-sheet-val">.env, .git, backups, logs</span>
+                  <span class="tech-sheet-val">Réglages, sauvegardes, logs</span>
                 </div>
                 <div class="tech-sheet-row">
-                  <span class="tech-sheet-key">Anti faux-positifs</span>
-                  <span class="tech-sheet-val ok">Signature mémoire ≤ 4 Ko</span>
+                  <span class="tech-sheet-key">Fiabilité</span>
+                  <span class="tech-sheet-val ok">Filtrage anti fausses alertes</span>
                 </div>
               </div>
             </div>
@@ -257,23 +257,23 @@
 
           <div class="spec-split-two">
             <div class="spec-half">
-              <h3>3. Alertes instantanées multi-canaux</h3>
+              <h3>3. Alertes instantanées où vous voulez</h3>
               <p>
-                Dès qu'une anomalie critique survient, même en plein milieu du mois, vous êtes alerté sur le champ sans avoir à surveiller un tableau de bord.
+                Dès qu'un problème bloque les ventes, même le week-end ou la nuit, vous êtes prévenu immédiatement sans avoir besoin de vérifier un tableau de bord.
               </p>
               <ul class="spec-bullets">
-                <li>Notification immédiate par <strong>E-mail (SMTP)</strong> et webhook <strong>Discord / Slack</strong>.</li>
-                <li><strong>Rapport HTML autonome en pièce jointe</strong> avec capture d'écran exacte de l'erreur pour corriger en quelques minutes.</li>
+                <li>Alerte immédiate par <strong>E-mail</strong> et sur votre messagerie d'équipe <strong>Discord / Slack</strong>.</li>
+                <li><strong>Rapport clair en pièce jointe</strong> avec la capture d'écran exacte du problème pour le transmettre et le corriger en quelques minutes.</li>
               </ul>
             </div>
             <div class="spec-half">
-              <h3>4. Historique &amp; Bilan mensuel consolidé (30 jours)</h3>
+              <h3>4. Historique &amp; Bilan mensuel (30 jours)</h3>
               <p>
-                Chaque mois, recevez une vue claire de la fiabilité réelle de votre boutique sur les 30 derniers jours glissants.
+                Chaque mois, recevez un récapitulatif simple de la fiabilité réelle de votre boutique sur les 30 derniers jours.
               </p>
               <ul class="spec-bullets">
-                <li>Taux de disponibilité global (<strong>Uptime %</strong>) et fiabilité Desktop vs Mobile.</li>
-                <li>Temps moyen de parcours, <strong>TTFB moyen</strong> et journal horodaté complet des incidents.</li>
+                <li>Pourcentage de <strong>disponibilité globale</strong> et comparaison entre PC et Mobile.</li>
+                <li>Temps moyen d'accès au paiement, <strong>vitesse moyenne du site</strong> et historique complet des incidents.</li>
               </ul>
             </div>
           </div>
@@ -282,7 +282,7 @@
         <div class="next-page-bar">
           <div>
             <strong>Étape suivante : Sécurité &amp; Conformité RGPD</strong>
-            <span>Découvrez comment CheckoutGuard opère en boîte noire sans aucune donnée client.</span>
+            <span>Découvrez comment CheckoutGuard teste votre boutique de l'extérieur sans aucune donnée client.</span>
           </div>
           <a href="securite.html" class="btn btn-primary btn-sm">Voir la sécurité &amp; RGPD →</a>
         </div>
@@ -299,7 +299,7 @@
             <span class="brand-name">Checkout<span>Guard</span></span>
           </a>
           <p class="footer-desc">
-            Surveillance automatisée des tunnels d'achat e-commerce (PC &amp; Mobile) et contrôle continu de surface d'exposition HTTP/TLS.
+            Surveillance automatique de vos paiements en ligne (PC &amp; Mobile) et contrôle de la sécurité de votre boutique.
           </p>
         </div>
         <div class="footer-col">
@@ -334,7 +334,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 CheckoutGuard — Contact : <a href="mailto:checkout.tools@gmail.com" class="footer-contact-link">checkout.tools@gmail.com</a></span>
-        <span>Surveillance passive non-intrusive • <a href="confidentialite.html" class="footer-contact-link">Confidentialité</a></span>
+        <span>Surveillance externe sans installation • <a href="confidentialite.html" class="footer-contact-link">Confidentialité</a></span>
       </div>
     </div>
   </footer>

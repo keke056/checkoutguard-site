@@ -147,7 +147,7 @@
       btnConsoleIncident.classList.toggle('is-active', mode === 'incident');
 
       if (mode === 'ok') {
-        consoleGlobalPill.textContent = 'CHECKOUT OK';
+        consoleGlobalPill.textContent = 'PAIEMENT OK';
         consoleGlobalPill.className = 'soc-live-pill';
 
         probeDesktopCard.classList.remove('is-error');
@@ -156,7 +156,7 @@
         probeDesktopFlow.innerHTML =
           '<span class="flow-step flow-step-ok">Ajout panier OK</span>' +
           '<span class="flow-arrow" aria-hidden="true">→</span>' +
-          '<span class="flow-step flow-step-ok">Checkout atteint (Stripe)</span>';
+          '<span class="flow-step flow-step-ok">Page paiement atteinte (Stripe)</span>';
 
         probeMobileCard.classList.remove('is-error');
         probeMobileTime.textContent = '3.1s';
@@ -164,14 +164,14 @@
         probeMobileFlow.innerHTML =
           '<span class="flow-step flow-step-ok">Bannière cookies fermée</span>' +
           '<span class="flow-arrow" aria-hidden="true">→</span>' +
-          '<span class="flow-step flow-step-ok">Checkout atteint</span>';
+          '<span class="flow-step flow-step-ok">Page paiement atteinte</span>';
 
         metricScore.textContent = '95 / 100';
         metricScore.className = 'soc-metric-val is-ok';
         metricSsl.textContent = 'Valide (82j)';
         metricFiles.textContent = '0 exposé';
         metricTtfb.textContent = '210 ms';
-        consoleLogText.textContent = 'Captures générées • Contexte navigateur détruit';
+        consoleLogText.textContent = 'Captures enregistrées • Session effacée aussitôt';
       } else {
         consoleGlobalPill.textContent = 'ALERTE MOBILE';
         consoleGlobalPill.className = 'soc-live-pill is-crit';
@@ -182,7 +182,7 @@
         probeDesktopFlow.innerHTML =
           '<span class="flow-step flow-step-ok">Ajout panier OK</span>' +
           '<span class="flow-arrow" aria-hidden="true">→</span>' +
-          '<span class="flow-step flow-step-ok">Checkout atteint (Stripe)</span>';
+          '<span class="flow-step flow-step-ok">Page paiement atteinte (Stripe)</span>';
 
         probeMobileCard.classList.add('is-error');
         probeMobileTime.textContent = '8.4s • Échec';
@@ -197,7 +197,7 @@
         metricSsl.textContent = 'Valide (82j)';
         metricFiles.textContent = '0 exposé';
         metricTtfb.textContent = '235 ms';
-        consoleLogText.textContent = 'Alerte E-mail + Slack envoyée avec rapport HTML joint';
+        consoleLogText.textContent = 'Alerte E-mail + Slack envoyée avec capture d’écran';
       }
     }
 
@@ -205,7 +205,7 @@
       clearReplayTimers();
       const endMode = currentConsoleMode;
 
-      consoleGlobalPill.textContent = 'EXÉCUTION…';
+      consoleGlobalPill.textContent = 'TEST EN COURS…';
       consoleGlobalPill.className = 'soc-live-pill is-scanning';
 
       probeDesktopCard.classList.remove('is-error');
@@ -213,13 +213,13 @@
 
       probeDesktopTime.textContent = '…';
       probeDesktopTime.className = 'probe-timing';
-      probeDesktopFlow.innerHTML = '<span class="flow-step">Test Desktop 1920×1080 en cours…</span>';
+      probeDesktopFlow.innerHTML = '<span class="flow-step">Test ordinateur en cours…</span>';
 
       probeMobileTime.textContent = 'En attente';
       probeMobileTime.className = 'probe-timing';
-      probeMobileFlow.innerHTML = '<span class="flow-step">Profil Mobile en file…</span>';
+      probeMobileFlow.innerHTML = '<span class="flow-step">Test mobile en attente…</span>';
 
-      consoleLogText.textContent = 'Étape 1/3 : Navigation Desktop & ajout au panier…';
+      consoleLogText.textContent = 'Étape 1/3 : Parcours sur ordinateur & ajout au panier…';
 
       replayTimers.push(
         setTimeout(() => {
@@ -227,17 +227,17 @@
           probeDesktopFlow.innerHTML =
             '<span class="flow-step flow-step-ok">Ajout panier OK</span>' +
             '<span class="flow-arrow" aria-hidden="true">→</span>' +
-            '<span class="flow-step flow-step-ok">Checkout atteint (Stripe)</span>';
+            '<span class="flow-step flow-step-ok">Page paiement atteinte (Stripe)</span>';
 
           probeMobileTime.textContent = '…';
-          probeMobileFlow.innerHTML = '<span class="flow-step">Test Mobile & fermeture CMP…</span>';
-          consoleLogText.textContent = 'Étape 2/3 : Vérification du parcours Mobile…';
+          probeMobileFlow.innerHTML = '<span class="flow-step">Test mobile & fermeture cookies…</span>';
+          consoleLogText.textContent = 'Étape 2/3 : Vérification du parcours sur smartphone…';
         }, 520)
       );
 
       replayTimers.push(
         setTimeout(() => {
-          consoleLogText.textContent = 'Étape 3/3 : Contrôle SSL/TLS, en-têtes HTTP & fichiers…';
+          consoleLogText.textContent = 'Étape 3/3 : Contrôle du cadenas SSL, vitesse & sécurité…';
         }, 1000)
       );
 
@@ -278,8 +278,8 @@
       });
 
       if (mode === 'healthy') {
-        reportFilename.textContent = 'audit_maison-nordique_2026-12-03.html — Fichier HTML autonome';
-        reportStatusPill.textContent = '✓ Tunnel & Surface Opérationnels';
+        reportFilename.textContent = 'audit_maison-nordique_2026-12-03.html — Rapport prêt à ouvrir';
+        reportStatusPill.textContent = '✓ Paiement & Sécurité OK';
         reportStatusPill.className = 'report-status-pill';
         reportAlertBanner.classList.remove('is-visible');
 
@@ -288,7 +288,7 @@
 
         rkpiMobileStatus.textContent = 'VALIDÉ';
         rkpiMobileStatus.className = 'report-kpi-val is-ok';
-        rkpiMobileSub.textContent = 'Temps parcours : 3.1s • 0 erreur JS';
+        rkpiMobileSub.textContent = 'Temps d’accès : 3.1s • 0 bug détecté';
 
         reportMobileBadge.textContent = 'PAIEMENT ATTEINT (3.1s)';
         reportMobileBadge.className = 'report-mini-badge';
@@ -303,11 +303,11 @@
         reportMobileStamp.textContent = 'Capture mobile validée';
 
         uptimeBarToday.className = 'uptime-bar';
-        reportUptimeBadge.textContent = '99.8 % Uptime';
+        reportUptimeBadge.textContent = '99.8 % disponible';
         reportUptimeBadge.className = 'report-mini-badge';
 
         reportIncidentLogSummary.textContent =
-          'Journal sur 30j : aucun blocage critique de tunnel enregistré.';
+          'Historique sur 30j : aucun blocage critique de paiement enregistré.';
       } else {
         reportFilename.textContent = 'alerte_maison-nordique_2026-12-03.html — Pièce jointe d’alerte';
         reportStatusPill.textContent = '✕ Alerte Critique Détectée';
@@ -319,14 +319,14 @@
 
         rkpiMobileStatus.textContent = 'BLOQUÉ';
         rkpiMobileStatus.className = 'report-kpi-val is-crit';
-        rkpiMobileSub.textContent = 'Temps parcours : 8.4s • 1 erreur JS';
+        rkpiMobileSub.textContent = 'Temps d’accès : 8.4s • 1 bug bloquant';
 
         reportMobileBadge.textContent = 'ÉCHEC PARCOURS (8.4s)';
         reportMobileBadge.className = 'report-mini-badge is-crit';
 
         reportMobileStep3.className = 'is-failed';
         reportMobileStep3.innerHTML =
-          '<strong class="mono">ÉCHEC :</strong> Bouton « Valider et payer » recouvert par une modale.';
+          '<strong class="mono">ÉCHEC :</strong> Bouton « Valider et payer » recouvert par un pop-up.';
 
         mobileBlockingOverlay.classList.add('is-visible');
 
@@ -334,11 +334,11 @@
         reportMobileStamp.textContent = 'Capture de l’erreur jointe à l’alerte';
 
         uptimeBarToday.className = 'uptime-bar is-crit';
-        reportUptimeBadge.textContent = 'Incident actif';
+        reportUptimeBadge.textContent = 'Incident en cours';
         reportUptimeBadge.className = 'report-mini-badge is-crit';
 
         reportIncidentLogSummary.textContent =
-          'Journal sur 30j : 1 incident critique détecté aujourd’hui (tunnel Mobile bloqué).';
+          'Historique sur 30j : 1 incident critique détecté aujourd’hui (paiement Mobile bloqué).';
       }
     }
 

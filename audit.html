@@ -88,7 +88,7 @@
         <div class="section-kicker"><span class="kicker-dot" aria-hidden="true"></span>Audit Initial Offert &amp; Réponses Directes</div>
         <h1 class="page-title">Testez votre tunnel d'achat dès aujourd'hui</h1>
         <p class="section-intro">
-          Audit visuel gratuit et sans engagement : recevez un premier rapport HTML complet sur votre parcours PC &amp; Mobile et votre sécurité HTTP/TLS.
+          Audit visuel gratuit et sans engagement : recevez un premier rapport complet vérifiant vos achats sur PC &amp; Mobile ainsi que la sécurité de votre boutique.
         </p>
       </div>
     </section>
@@ -100,20 +100,20 @@
             <span class="section-kicker">Demande d'audit externe</span>
             <h2 id="cta-heading">Audit visuel gratuit et sans engagement</h2>
             <p>
-              Renseignez l'adresse publique de votre boutique et votre e-mail professionnel pour recevoir votre rapport HTML autonome.
+              Indiquez simplement l'adresse de votre boutique et votre e-mail professionnel pour recevoir votre rapport complet directement par e-mail.
             </p>
             <ul class="cta-points">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Captures de vérification Desktop (1920×1080) et Mobile</span>
+                <span>Captures d'écran de preuve sur Ordinateur (PC) et Mobile</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Score de sécurité sur 100 (SSL, TTFB, en-têtes HTTP, fichiers exposés)</span>
+                <span>Note de sécurité sur 100 (cadenas sécurisé, vitesse, protections, fichiers privés)</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Aucune installation ni accès back-office requis</span>
+                <span>Rien à installer et aucun mot de passe demandé</span>
               </li>
             </ul>
           </div>
@@ -121,7 +121,7 @@
           <div class="audit-form-card">
             <form id="audit-form" novalidate>
               <div class="form-group">
-                <label for="shop-url" class="form-label">URL de la boutique</label>
+                <label for="shop-url" class="form-label">Adresse web de la boutique</label>
                 <input type="url" id="shop-url" name="shop_url" class="form-input" placeholder="https://www.votre-boutique.fr" autocomplete="url" required aria-describedby="shop-url-error">
                 <span class="form-error" id="shop-url-error" role="alert"></span>
               </div>
@@ -139,31 +139,31 @@
 
             <div class="form-success-state" id="audit-success" role="status" aria-live="polite">
               <span class="success-badge">Demande enregistrée</span>
-              <h3 style="font-size:1.12rem;margin-bottom:0.4rem;">Contrôle planifié pour votre boutique</h3>
+              <h3 style="font-size:1.12rem;margin-bottom:0.4rem;">Contrôle lancé pour votre boutique</h3>
               <p style="font-size:0.9rem;color:var(--text-muted);">
-                Le rapport HTML autonome vous sera envoyé par e-mail dès la fin de l'exécution du test externe.
+                Votre rapport complet (avec captures d'écran PC et Mobile) vous sera envoyé par e-mail d'ici quelques instants.
               </p>
               <div class="success-summary">
-                <div><strong>URL :</strong> <span id="confirm-url"></span></div>
+                <div><strong>Boutique :</strong> <span id="confirm-url"></span></div>
                 <div><strong>E-mail :</strong> <span id="confirm-email"></span></div>
-                <div><strong>Mode :</strong> Externe sans installation (0 commande)</div>
+                <div><strong>Mode :</strong> Test externe sans installation (0 commande)</div>
               </div>
               <button type="button" class="btn btn-outline btn-sm" id="reset-audit-form">Tester une autre boutique</button>
             </div>
           </div>
         </div>
 
-        <!-- Note informative pour les boutiques équipées d'un WAF / CDN -->
-        <aside class="waf-notice-box" aria-label="Information concernant les pare-feu WAF et CDN">
+        <!-- Note informative pour les boutiques équipées d'une protection anti-robot (WAF) -->
+        <aside class="waf-notice-box" aria-label="Information concernant les pare-feu anti-robot">
           <div class="waf-notice-head">
-            <span class="waf-notice-title">⚠ Votre boutique utilise un WAF / CDN (Cloudflare, Akamai, Wordfence, Sucuri…) ?</span>
-            <span class="waf-ip-pill">User-Agent : CheckoutGuard-Audit/1.0</span>
+            <span class="waf-notice-title">⚠ Votre boutique utilise une protection anti-robot (Cloudflare, Akamai, Wordfence, Sucuri…) ?</span>
+            <span class="waf-ip-pill">Identifiant : CheckoutGuard-Audit/1.0</span>
           </div>
           <p>
-            Si votre boutique est protégée par un pare-feu applicatif (WAF) ou un filtrage anti-bot strict, celui-ci peut bloquer notre audit externe (réponse <code>HTTP 403</code>) et entraîner un score réduit ou des étapes de tunnel marquées comme bloquées alors que votre site fonctionne normalement.
+            Si votre site est protégé par un pare-feu anti-robot (WAF) très strict, il peut bloquer notre test automatique (erreur d'accès <code>403</code>) et faire baisser artificiellement la note du rapport alors que votre boutique fonctionne normalement pour vos clients.
           </p>
           <p>
-            <strong>Pour obtenir un audit fiable à 100 % :</strong> autorisez temporairement (ou durablement) le User-Agent <code>CheckoutGuard-Audit/1.0</code> dans les règles de votre WAF. Nos requêtes restent strictement passives, en lecture seule, sans aucune intrusion ni collecte de données personnelles.
+            <strong>Pour un résultat fiable à 100 % :</strong> autorisez simplement l'identifiant (User-Agent) <code>CheckoutGuard-Audit/1.0</code> dans les réglages de votre protection, ou écrivez-nous pour être guidé. Nos contrôles restent 100 % passifs, sans aucune intrusion ni collecte de données.
           </p>
         </aside>
       </div>
@@ -174,9 +174,9 @@
         <div class="faq-layout">
           <div>
             <span class="section-kicker">Questions fréquentes</span>
-            <h2 id="faq-heading" class="section-heading">Réassurance technique &amp; juridique</h2>
+            <h2 id="faq-heading" class="section-heading">Réponses claires avant de démarrer</h2>
             <p class="section-intro">
-              Les réponses claires aux cinq questions les plus posées avant de démarrer la surveillance d'une boutique.
+              Les réponses simples aux cinq questions les plus posées par les dirigeants de boutiques en ligne.
             </p>
           </div>
 
@@ -193,7 +193,7 @@
               <div class="faq-panel" id="faq-ans-1" role="region" aria-labelledby="faq-btn-1">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    Non. CheckoutGuard ne traite aucune donnée personnelle (aucune PII) et n'interagit jamais avec les sessions de vos clients finaux. Chaque contrôle est exécuté par un navigateur anonyme isolé et éphémère, détruit dès la fin du test.
+                    Non, aucun. CheckoutGuard ne collecte aucune donnée personnelle et n'accède jamais aux comptes ni aux paniers de vos clients. Chaque vérification simule un visiteur anonyme dans une session temporaire supprimée dès la fin du test.
                   </p>
                 </div>
               </div>
@@ -202,7 +202,7 @@
             <div class="faq-item">
               <h3>
                 <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-2" id="faq-btn-2">
-                  <span>Devez-vous accéder au back-office de ma boutique ?</span>
+                  <span>Devez-vous accéder à l'administration de ma boutique ?</span>
                   <span class="faq-chevron" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                   </span>
@@ -211,7 +211,7 @@
               <div class="faq-panel" id="faq-ans-2" role="region" aria-labelledby="faq-btn-2">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    Non. Le fonctionnement est 100 % externe depuis l'URL publique de votre boutique. Aucun plugin, aucun accès administrateur, SSH, FTP ni aucune clé API ne sont requis.
+                    Non. CheckoutGuard fonctionne 100 % depuis l'extérieur, à partir de l'adresse publique de votre boutique. Vous n'avez rien à installer et aucun mot de passe ni accès privé à nous confier.
                   </p>
                 </div>
               </div>
@@ -220,7 +220,7 @@
             <div class="faq-item">
               <h3>
                 <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-3" id="faq-btn-3">
-                  <span>Est-ce que le robot va créer de fausses commandes ou fausser mes stocks ?</span>
+                  <span>Est-ce que l'outil va créer de fausses commandes ou fausser mes stocks ?</span>
                   <span class="faq-chevron" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                   </span>
@@ -229,7 +229,7 @@
               <div class="faq-panel" id="faq-ans-3" role="region" aria-labelledby="faq-btn-3">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    Non. Le scénario s'arrête strictement à l'affichage de la page ou du module de paiement (Stripe, PayPal, Mollie, etc.) pour capturer la preuve visuelle. Aucune commande n'est validée et vos stocks demeurent intacts.
+                    Non. L'outil s'arrête dès que la page de paiement (Stripe, PayPal, Mollie, etc.) s'affiche afin de prendre sa capture d'écran de preuve. Aucune commande n'est validée et vos stocks restent intacts.
                   </p>
                 </div>
               </div>
@@ -238,7 +238,7 @@
             <div class="faq-item">
               <h3>
                 <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-ans-4" id="faq-btn-4">
-                  <span>Quels CMS sont compatibles ?</span>
+                  <span>Avec quelles plateformes e-commerce est-ce compatible ?</span>
                   <span class="faq-chevron" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
                   </span>
@@ -247,7 +247,7 @@
               <div class="faq-panel" id="faq-ans-4" role="region" aria-labelledby="faq-btn-4">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    Shopify, WooCommerce, PrestaShop ainsi que les boutiques sur-mesure, puisque CheckoutGuard pilote un véritable navigateur sur l'interface publique de votre site.
+                    Shopify, WooCommerce, PrestaShop ainsi que les boutiques créées sur-mesure : CheckoutGuard navigue sur votre site exactement comme un vrai acheteur.
                   </p>
                 </div>
               </div>
@@ -265,7 +265,7 @@
               <div class="faq-panel" id="faq-ans-5" role="region" aria-labelledby="faq-btn-5">
                 <div class="faq-panel-inner">
                   <p class="faq-answer">
-                    Par e-mail et/ou Discord/Slack dès la détection d'une anomalie critique, avec le rapport HTML autonome en pièce jointe et la capture d'écran exacte de l'erreur.
+                    Vous recevez immédiatement un e-mail (et/ou un message sur Discord ou Slack) avec le rapport complet en pièce jointe et la capture d'écran exacte du problème pour pouvoir le corriger rapidement.
                   </p>
                 </div>
               </div>
@@ -285,7 +285,7 @@
             <span class="brand-name">Checkout<span>Guard</span></span>
           </a>
           <p class="footer-desc">
-            Surveillance automatisée des tunnels d'achat e-commerce (PC &amp; Mobile) et contrôle continu de surface d'exposition HTTP/TLS.
+            Surveillance automatique de vos paiements en ligne (PC &amp; Mobile) et contrôle de la sécurité de votre boutique.
           </p>
         </div>
         <div class="footer-col">
@@ -320,7 +320,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 CheckoutGuard — Contact : <a href="mailto:checkout.tools@gmail.com" class="footer-contact-link">checkout.tools@gmail.com</a></span>
-        <span>Surveillance passive non-intrusive • <a href="confidentialite.html" class="footer-contact-link">Confidentialité</a></span>
+        <span>Surveillance externe sans installation • <a href="confidentialite.html" class="footer-contact-link">Confidentialité</a></span>
       </div>
     </div>
   </footer>

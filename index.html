@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CheckoutGuard — Surveillance de tunnels d'achat &amp; audit HTTP/TLS</title>
-  <meta name="description" content="CheckoutGuard vérifie automatiquement votre tunnel d'achat sur PC et Mobile, contrôle votre sécurité serveur et vous alerte avec preuve visuelle — sans rien installer.">
+  <title>CheckoutGuard — Surveillance automatique de votre boutique et de vos paiements</title>
+  <meta name="description" content="CheckoutGuard vérifie automatiquement que vos clients peuvent acheter sur PC et Mobile, contrôle la sécurité de votre boutique et vous prévient dès qu'un problème bloque vos ventes.">
   <meta name="theme-color" content="#060912">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
@@ -91,7 +91,7 @@
           <div>
             <div class="section-kicker">
               <span class="kicker-dot" aria-hidden="true"></span>
-              Surveillance E-commerce 24/7 &amp; Cybersécurité B2B
+              Surveillance de boutique 24h/24 &amp; Protection des ventes
             </div>
 
             <h1 id="hero-heading" class="hero-title">
@@ -99,7 +99,7 @@
             </h1>
 
             <p class="hero-lead">
-              CheckoutGuard teste automatiquement votre tunnel d'achat sur <strong>PC</strong> et <strong>Mobile</strong>, audite votre sécurité serveur et vous alerte à la seconde où un problème survient — <strong>sans rien installer sur votre boutique</strong>.
+              CheckoutGuard vérifie automatiquement que vos clients peuvent acheter sur <strong>PC</strong> et <strong>Mobile</strong>, contrôle la sécurité de votre boutique et vous prévient dès qu'un problème survient — <strong>sans rien installer sur votre site</strong>.
             </p>
 
             <div class="hero-actions">
@@ -127,67 +127,67 @@
           <div class="check-panel" role="region" aria-label="Simulation d'un contrôle CheckoutGuard">
             <div class="check-panel-bar">
               <span class="check-panel-title">
-                <span>checkoutguard</span>
+                <span>CheckoutGuard</span>
                 <span>•</span>
-                <span>Playwright + TLS</span>
+                <span>Contrôle automatique</span>
               </span>
               <div class="check-panel-tabs" role="group" aria-label="Scénario affiché">
-                <button type="button" class="console-tab is-active" id="btn-console-ok">État nominal</button>
+                <button type="button" class="console-tab is-active" id="btn-console-ok">Tout fonctionne</button>
                 <button type="button" class="console-tab console-tab-alert" id="btn-console-incident">Panne mobile</button>
               </div>
             </div>
 
             <div class="check-panel-body">
               <div class="check-summary-row">
-                <span class="check-target-url">Cible : https://www.boutique-exemple.fr</span>
-                <span class="soc-live-pill" id="console-global-pill">CHECKOUT OK</span>
+                <span class="check-target-url">Boutique : https://www.boutique-exemple.fr</span>
+                <span class="soc-live-pill" id="console-global-pill">PAIEMENT OK</span>
               </div>
 
               <div class="probe-card" id="probe-desktop-card">
                 <div class="probe-top">
-                  <span>Profil Desktop (1920×1080)</span>
+                  <span>Test sur Ordinateur (PC)</span>
                   <span class="probe-timing" id="probe-desktop-time">2.4s</span>
                 </div>
                 <div class="probe-flow" id="probe-desktop-flow">
-                  <span class="flow-step flow-step-ok">Ajout panier OK</span>
+                  <span class="flow-step flow-step-ok">Ajout au panier OK</span>
                   <span class="flow-arrow" aria-hidden="true">→</span>
-                  <span class="flow-step flow-step-ok">Checkout atteint (Stripe)</span>
+                  <span class="flow-step flow-step-ok">Page de paiement ouverte (Stripe)</span>
                 </div>
               </div>
 
               <div class="probe-card" id="probe-mobile-card">
                 <div class="probe-top">
-                  <span>Profil Mobile (390×844)</span>
+                  <span>Test sur Smartphone (Mobile)</span>
                   <span class="probe-timing" id="probe-mobile-time">3.1s</span>
                 </div>
                 <div class="probe-flow" id="probe-mobile-flow">
-                  <span class="flow-step flow-step-ok">Bannière cookies fermée</span>
+                  <span class="flow-step flow-step-ok">Bandeau cookies fermé</span>
                   <span class="flow-arrow" aria-hidden="true">→</span>
-                  <span class="flow-step flow-step-ok">Checkout atteint</span>
+                  <span class="flow-step flow-step-ok">Page de paiement ouverte</span>
                 </div>
               </div>
 
               <div class="soc-metrics-grid">
                 <div class="soc-metric-box">
-                  <div class="soc-metric-label">Score sécurité</div>
+                  <div class="soc-metric-label">Note sécurité</div>
                   <div class="soc-metric-val is-ok" id="metric-score">95 / 100</div>
                 </div>
                 <div class="soc-metric-box">
-                  <div class="soc-metric-label">SSL / TLS</div>
+                  <div class="soc-metric-label">Cadenas sécurisé</div>
                   <div class="soc-metric-val is-cyan" id="metric-ssl">Valide (82j)</div>
                 </div>
                 <div class="soc-metric-box">
-                  <div class="soc-metric-label">Fichiers exposés</div>
+                  <div class="soc-metric-label">Fichiers privés</div>
                   <div class="soc-metric-val is-ok" id="metric-files">0 exposé</div>
                 </div>
                 <div class="soc-metric-box">
-                  <div class="soc-metric-label">Réponse HTTP</div>
+                  <div class="soc-metric-label">Vitesse du site</div>
                   <div class="soc-metric-val" id="metric-ttfb">210 ms</div>
                 </div>
               </div>
 
               <div class="soc-log-bar">
-                <span id="console-log-text">Captures générées • Contexte navigateur détruit</span>
+                <span id="console-log-text">Captures de preuve générées • Aucune trace conservée</span>
                 <button type="button" class="soc-replay-btn" id="btn-console-replay">Relancer le test</button>
               </div>
             </div>
@@ -196,11 +196,11 @@
 
         <div class="compat-strip">
           <div class="compat-item">
-            <strong>CMS compatibles :</strong>
+            <strong>Compatible avec :</strong>
             <span class="compat-list">Shopify · WooCommerce · PrestaShop · Sites sur-mesure</span>
           </div>
           <div class="compat-item">
-            <strong>Passerelles détectées :</strong>
+            <strong>Moyens de paiement vérifiés :</strong>
             <span class="compat-list">Stripe · PayPal · Mollie · Adyen · Klarna · PayPlug · Alma</span>
           </div>
         </div>
@@ -210,17 +210,17 @@
     <section class="section" aria-labelledby="explore-heading">
       <div class="container">
         <span class="section-kicker">Explorer CheckoutGuard</span>
-        <h2 id="explore-heading" class="section-heading">Une approche structurée en quatre volets</h2>
+        <h2 id="explore-heading" class="section-heading">Une protection simple et complète</h2>
         <p class="section-intro">
-          Parcourez chaque page dédiée pour consulter le détail technique des contrôles, l'architecture zéro-risque RGPD et un exemple réel de rapport HTML.
+          Découvrez comment CheckoutGuard protège vos ventes au quotidien, garantit la confidentialité de vos clients et vous envoie des rapports clairs avec captures d'écran.
         </p>
 
         <div class="hub-grid">
           <a href="fonctionnalites.html" class="hub-card">
             <div>
               <span class="hub-card-tag">01 • CONSTAT &amp; FONCTIONNALITÉS</span>
-              <h3>Pourquoi un ping HTTP 200 ne suffit plus</h3>
-              <p>Comparatif des pannes silencieuses et détail technique des modules Playwright, sécurité HTTP/TLS, alertes et bilan 30 jours.</p>
+              <h3>Pourquoi un site « en ligne » peut quand même bloquer vos ventes</h3>
+              <p>Les pannes invisibles les plus fréquentes et tout ce que CheckoutGuard vérifie pour vous : panier, paiement, sécurité et alertes.</p>
             </div>
             <span class="hub-card-link">Voir les fonctionnalités →</span>
           </a>
@@ -228,17 +228,17 @@
           <a href="securite.html" class="hub-card">
             <div>
               <span class="hub-card-tag">02 • SÉCURITÉ &amp; RGPD</span>
-              <h3>Boîte noire externe &amp; zéro risque</h3>
-              <p>Cycle d'exécution isolé, absence totale de données personnelles (0 PII), arrêt strict avant paiement et lecture mémoire ≤ 4 Ko.</p>
+              <h3>100 % externe, sans installation et zéro risque</h3>
+              <p>Aucun mot de passe demandé, aucune donnée client collectée, aucune fausse commande créée et aucun ralentissement de votre site.</p>
             </div>
-            <span class="hub-card-link">Consulter la fiche sécurité →</span>
+            <span class="hub-card-link">Consulter la page sécurité →</span>
           </a>
 
           <a href="rapports.html" class="hub-card">
             <div>
-              <span class="hub-card-tag">03 • RAPPORTS &amp; DÉPLOIEMENT</span>
-              <h3>Aperçu d'un rapport HTML autonome</h3>
-              <p>Mise en route en 5 minutes et prévisualisation interactive d'un rapport CheckoutGuard (état nominal et incident mobile).</p>
+              <span class="hub-card-tag">03 • RAPPORTS &amp; MISE EN PLACE</span>
+              <h3>Aperçu d'un rapport d'audit complet</h3>
+              <p>Mise en route en 5 minutes et exemple interactif du rapport envoyé avec captures d'écran PC et Mobile.</p>
             </div>
             <span class="hub-card-link">Voir un exemple de rapport →</span>
           </a>
@@ -256,7 +256,7 @@
             <span class="brand-name">Checkout<span>Guard</span></span>
           </a>
           <p class="footer-desc">
-            Surveillance automatisée des tunnels d'achat e-commerce (PC &amp; Mobile) et contrôle continu de surface d'exposition HTTP/TLS.
+            Surveillance automatique de vos paiements en ligne (PC &amp; Mobile) et contrôle de la sécurité de votre boutique.
           </p>
         </div>
         <div class="footer-col">
@@ -291,7 +291,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 CheckoutGuard — Contact : <a href="mailto:checkout.tools@gmail.com" class="footer-contact-link">checkout.tools@gmail.com</a></span>
-        <span>Surveillance passive non-intrusive • <a href="confidentialite.html" class="footer-contact-link">Confidentialité</a></span>
+        <span>Surveillance externe sans installation • <a href="confidentialite.html" class="footer-contact-link">Confidentialité</a></span>
       </div>
     </div>
   </footer>

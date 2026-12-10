@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sécurité, Éthique &amp; RGPD — CheckoutGuard</title>
-  <meta name="description" content="Architecture boîte noire 100 % externe, zéro donnée personnelle collectée (RGPD), zéro fausse commande et lecture mémoire limitée à 4 Ko.">
+  <meta name="description" content="Fonctionnement 100 % externe sans accès à votre boutique, zéro donnée personnelle collectée (RGPD) et zéro fausse commande générée.">
   <meta name="theme-color" content="#060912">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
@@ -85,41 +85,41 @@
   <main id="contenu-principal" class="page-stage">
     <section class="page-hero">
       <div class="container">
-        <div class="section-kicker"><span class="kicker-dot" aria-hidden="true"></span>Architecture &amp; Conformité DSI / DPO</div>
+        <div class="section-kicker"><span class="kicker-dot" aria-hidden="true"></span>Sécurité &amp; Conformité RGPD</div>
         <h1 class="page-title">Sécurité, éthique et conformité RGPD — Zéro risque</h1>
         <p class="section-intro">
-          CheckoutGuard a été conçu pour lever immédiatement les objections d'un dirigeant, d'un DSI ou d'un DPO : fonctionnement externe en boîte noire, zéro accès privé et zéro donnée client collectée.
+          CheckoutGuard a été conçu pour protéger votre boutique sans jamais y toucher : aucun accès privé demandé, aucune donnée client collectée et aucune fausse commande.
         </p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="arch-heading">
       <div class="container">
-        <div class="arch-diagram" aria-label="Cycle d'exécution isolé d'un contrôle CheckoutGuard">
-          <div class="arch-diagram-label" id="arch-heading">Protocole d'exécution isolé — 0 trace résiduelle</div>
+        <div class="arch-diagram" aria-label="Déroulement sécurisé d'un contrôle CheckoutGuard">
+          <div class="arch-diagram-label" id="arch-heading">Comment se déroule un contrôle — 0 trace conservée</div>
           <div class="arch-nodes">
             <div class="arch-node">
               <span class="arch-node-num">ÉTAPE 1</span>
-              <strong>Conteneur éphémère</strong>
-              <span>Session navigateur vierge et anonyme, isolée de toute donnée tierce.</span>
+              <strong>Visite anonyme isolée</strong>
+              <span>Un navigateur vierge s'ouvre, sans aucun lien avec vos vrais clients.</span>
             </div>
             <div class="arch-arrow" aria-hidden="true">→</div>
             <div class="arch-node">
               <span class="arch-node-num">ÉTAPE 2</span>
-              <strong>URL publique uniquement</strong>
-              <span>Navigation HTTPS standard comme un internaute ordinaire, sans agent.</span>
+              <strong>Votre site public uniquement</strong>
+              <span>L'outil visite votre adresse web comme un internaute classique, rien à installer.</span>
             </div>
             <div class="arch-arrow" aria-hidden="true">→</div>
             <div class="arch-node">
               <span class="arch-node-num">ÉTAPE 3</span>
-              <strong>Arrêt avant paiement</strong>
-              <span>Validation visuelle de la page Checkout sans saisie ni commande.</span>
+              <strong>Arrêt avant le paiement</strong>
+              <span>Il vérifie que la page de paiement s'affiche, puis s'arrête sans rien commander.</span>
             </div>
             <div class="arch-arrow" aria-hidden="true">→</div>
             <div class="arch-node">
               <span class="arch-node-num">ÉTAPE 4</span>
-              <strong>Purge immédiate</strong>
-              <span>Destruction complète du contexte navigateur dès le contrôle achevé.</span>
+              <strong>Effacement immédiat</strong>
+              <span>La session temporaire est supprimée dès la fin du contrôle.</span>
             </div>
           </div>
         </div>
@@ -127,57 +127,57 @@
         <div class="compliance-table">
           <article class="compliance-cell">
             <div class="compliance-head">
-              <h3>100 % externe &amp; non-intrusif (Boîte noire)</h3>
-              <span class="compliance-tag">Aucun agent</span>
+              <h3>100 % externe &amp; sans rien installer</h3>
+              <span class="compliance-tag">Sans installation</span>
             </div>
             <p>
-              Aucun plugin à installer, aucun script à ajouter dans votre code et <strong>aucun accès administrateur, SSH, FTP, base de données ou clé API bancaire requis</strong>. Votre boutique en production reste intacte.
+              Aucun module à installer, aucun code à ajouter sur votre site et <strong>aucun mot de passe d'administration, accès serveur ou identifiant bancaire demandé</strong>. Votre boutique reste intacte.
             </p>
           </article>
 
           <article class="compliance-cell">
             <div class="compliance-head">
-              <h3>Zéro donnée personnelle collectée (RGPD)</h3>
-              <span class="compliance-tag">0 PII</span>
+              <h3>Aucune donnée personnelle collectée (RGPD)</h3>
+              <span class="compliance-tag">100 % RGPD</span>
             </div>
             <p>
-              CheckoutGuard ne lit, n'intercepte et ne stocke aucune donnée de vos clients finaux. Chaque contrôle simule un visiteur anonyme dans un navigateur isolé et éphémère, détruit sitôt terminé.
+              CheckoutGuard ne voit, ne lit et n'enregistre aucune information de vos clients. Chaque vérification simule un simple visiteur anonyme dans une session temporaire effacée aussitôt après le test.
             </p>
           </article>
 
           <article class="compliance-cell">
             <div class="compliance-head">
-              <h3>Zéro fausse commande &amp; zéro donnée bancaire</h3>
+              <h3>Aucune fausse commande &amp; aucune carte utilisée</h3>
               <span class="compliance-tag">Stocks intacts</span>
             </div>
             <p>
-              Le robot s'arrête strictement dès qu'il confirme l'affichage de la page de paiement. Aucune transaction n'est soumise, aucune carte bancaire n'est utilisée : vos stocks et votre comptabilité restent intacts.
+              L'outil s'arrête dès qu'il confirme que la page de paiement s'affiche bien. Aucun achat n'est validé, aucune carte bancaire n'est utilisée : vos stocks et votre comptabilité ne sont jamais faussés.
             </p>
           </article>
 
           <article class="compliance-cell">
             <div class="compliance-head">
-              <h3>Zéro exfiltration lors des contrôles sécurité</h3>
-              <span class="compliance-tag">Mémoire ≤ 4 Ko</span>
+              <h3>Aucune lecture de vos fichiers confidentiels</h3>
+              <span class="compliance-tag">Zéro copie</span>
             </div>
             <p>
-              Lors de la vérification des fichiers sensibles (<code>.env</code>, <code>.git/config</code>, etc.), l'outil contrôle uniquement une signature en mémoire vive limitée aux <strong>4 premiers Ko</strong> sans jamais télécharger, afficher ni stocker le contenu confidentiel.
+              Lorsque CheckoutGuard vérifie qu'aucun fichier privé de votre boutique n'est accessible par erreur au public, il contrôle simplement sa présence sans jamais télécharger, afficher ni enregistrer son contenu.
             </p>
           </article>
 
           <article class="compliance-cell compliance-cell-full">
             <div style="max-width:740px;">
               <div class="compliance-head" style="justify-content:flex-start;gap:0.75rem;">
-                <h3>Zéro impact sur vos performances et votre SEO</h3>
-                <span class="compliance-tag">Cadence maîtrisée</span>
+                <h3>Aucun ralentissement ni impact sur Google (SEO)</h3>
+                <span class="compliance-tag">Ultra-discret</span>
               </div>
               <p>
-                Les contrôles sont espacés et régulés (par exemple toutes les 4 heures), représentant une empreinte équivalente à la visite d'un unique internaute, sans surcharge serveur ni perturbation de votre site en production.
+                Les vérifications sont espacées (par exemple toutes les 4 heures), ce qui représente le même poids qu'un seul visiteur ordinaire : votre site reste rapide et votre référencement Google n'est jamais perturbé.
               </p>
             </div>
             <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--text-muted);">
               <svg width="34" height="34" role="img" aria-hidden="true"><use href="#sentinel-owl-logo"></use></svg>
-              <span><strong>Hibou Sentinelle</strong><br>Vigilance 24/7 &amp; discrétion absolue</span>
+              <span><strong>Hibou Sentinelle</strong><br>Vigilance 24h/24 &amp; discrétion absolue</span>
             </div>
           </article>
         </div>
@@ -185,7 +185,7 @@
         <div class="next-page-bar">
           <div>
             <strong>Étape suivante : Aperçu d'un rapport d'audit</strong>
-            <span>Consultez un exemple concret du rapport HTML autonome livré par CheckoutGuard.</span>
+            <span>Consultez un exemple concret du rapport envoyé par e-mail avec captures d'écran.</span>
           </div>
           <a href="rapports.html" class="btn btn-primary btn-sm">Voir l'aperçu d'un rapport →</a>
         </div>
@@ -202,7 +202,7 @@
             <span class="brand-name">Checkout<span>Guard</span></span>
           </a>
           <p class="footer-desc">
-            Surveillance automatisée des tunnels d'achat e-commerce (PC &amp; Mobile) et contrôle continu de surface d'exposition HTTP/TLS.
+            Surveillance automatique de vos paiements en ligne (PC &amp; Mobile) et contrôle de la sécurité de votre boutique.
           </p>
         </div>
         <div class="footer-col">
@@ -237,7 +237,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 CheckoutGuard — Contact : <a href="mailto:checkout.tools@gmail.com" class="footer-contact-link">checkout.tools@gmail.com</a></span>
-        <span>Surveillance passive non-intrusive • <a href="confidentialite.html" class="footer-contact-link">Confidentialité</a></span>
+        <span>Surveillance externe sans installation • <a href="confidentialite.html" class="footer-contact-link">Confidentialité</a></span>
       </div>
     </div>
   </footer>
