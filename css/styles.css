@@ -2666,3 +2666,53 @@ main.page-stage.is-leaving {
     grid-template-columns: 1fr;
   }
 }
+
+/* Encart d'information WAF sur la page Audit gratuit */
+.waf-notice-box {
+  margin-top: 1.5rem;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  border-left: 3px solid var(--warn);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+}
+
+.waf-notice-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.waf-notice-title {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #FCD34D;
+}
+
+.waf-ip-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #34D399;
+  background: var(--ok-soft);
+  border: 1px solid var(--ok-border);
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-xs);
+}
+
+.waf-notice-box p {
+  font-size: 0.9rem;
+  color: var(--text-body);
+  line-height: 1.64;
+  margin-bottom: 0.5rem;
+}
+
+.waf-notice-box p:last-child {
+  margin-bottom: 0;
+}

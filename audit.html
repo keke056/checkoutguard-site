@@ -152,6 +152,20 @@
             </div>
           </div>
         </div>
+
+        <!-- Note informative pour les boutiques équipées d'un WAF / CDN -->
+        <aside class="waf-notice-box" aria-label="Information concernant les pare-feu WAF et CDN">
+          <div class="waf-notice-head">
+            <span class="waf-notice-title">⚠ Votre boutique utilise un WAF / CDN (Cloudflare, Akamai, Wordfence, Sucuri…) ?</span>
+            <span class="waf-ip-pill">IP Sentinelle sécurisée : 45.32.237.166</span>
+          </div>
+          <p>
+            Si votre boutique est protégée par un pare-feu applicatif (WAF) ou un filtrage anti-bot strict, celui-ci peut bloquer notre audit externe (réponse <code>HTTP 403</code>) et entraîner un score réduit ou des étapes de tunnel marquées comme bloquées alors que votre site fonctionne normalement.
+          </p>
+          <p>
+            <strong>Pour obtenir un audit fiable à 100 % :</strong> autorisez temporairement (ou durablement) notre adresse IP dédiée <code>45.32.237.166</code> (ou le User-Agent <code>CheckoutGuard-Audit/1.0</code>) dans les règles de votre WAF. Cette IP est <strong>exclusivement réservée à CheckoutGuard</strong> (serveur isolé, aucun trafic tiers, requêtes passives en lecture seule, zéro intrusion et zéro donnée personnelle collectée).
+          </p>
+        </aside>
       </div>
     </section>
 
